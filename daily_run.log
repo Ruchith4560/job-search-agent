@@ -4,29 +4,29 @@
 =================================================================
 
 Step 0: Checking GitHub (Ruchith4560) & LinkedIn for new projects...
-[13:15:50] INFO     GitHub client initialized with token authentication.        
+[06:19:15] INFO     GitHub client initialized with token authentication.        
            INFO     Fetching public repositories for user 'Ruchith4560'...      
-[13:15:51] INFO     [1] Ingesting repository: job-search-agent                  
-[13:15:52] INFO     [2] Ingesting repository: ruchith_portfolio                 
-[13:15:53] INFO     [3] Ingesting repository: travel_expense_calculator         
-[13:15:54] INFO     [4] Ingesting repository: NextMail_Ai                       
-[13:15:55] INFO     [5] Ingesting repository: servicedesk-pro                   
-           INFO     [6] Ingesting repository: ai-change-impact-engine           
-[13:15:56] INFO     [7] Ingesting repository:                                   
+[06:19:16] INFO     [1] Ingesting repository: job-search-agent                  
+           INFO     [2] Ingesting repository: ruchith_portfolio                 
+[06:19:17] INFO     [3] Ingesting repository: travel_expense_calculator         
+[06:19:18] INFO     [4] Ingesting repository: NextMail_Ai                       
+[06:19:19] INFO     [5] Ingesting repository: servicedesk-pro                   
+[06:19:20] INFO     [6] Ingesting repository: ai-change-impact-engine           
+[06:19:21] INFO     [7] Ingesting repository:                                   
                     finiancial-fraud-investigation-platform                     
-[13:15:57] INFO     [8] Ingesting repository: mern-full-stack-task-3            
-[13:15:58] INFO     [9] Ingesting repository: mern-fullstack-task-2             
-[13:15:59] INFO     [10] Ingesting repository: mern-full-stack-task-1           
-[13:16:00] INFO     [11] Ingesting repository: mern-task-manager-backend        
-[13:16:01] INFO     [12] Ingesting repository: DHVANISENSE                      
-           INFO     [13] Ingesting repository: INTELLI-CREDIT                   
-[13:16:02] INFO     [14] Ingesting repository: ai_resume_analyzer               
-[13:16:03] INFO     [15] Ingesting repository: Ai_finance_tracker               
-[13:16:04] INFO     [16] Ingesting repository: smart-ai-healthcare-system       
-[13:16:05] INFO     [17] Ingesting repository: coderefine                       
-[13:16:06] INFO     [18] Ingesting repository: git_course                       
-[13:16:07] INFO     [19] Ingesting repository: devops_course-                   
-           INFO     Master profile is already up-to-date with GitHub and        
+[06:19:22] INFO     [8] Ingesting repository: mern-full-stack-task-3            
+           INFO     [9] Ingesting repository: mern-fullstack-task-2             
+[06:19:23] INFO     [10] Ingesting repository: mern-full-stack-task-1           
+[06:19:24] INFO     [11] Ingesting repository: mern-task-manager-backend        
+[06:19:25] INFO     [12] Ingesting repository: DHVANISENSE                      
+[06:19:26] INFO     [13] Ingesting repository: INTELLI-CREDIT                   
+[06:19:27] INFO     [14] Ingesting repository: ai_resume_analyzer               
+[06:19:28] INFO     [15] Ingesting repository: Ai_finance_tracker               
+           INFO     [16] Ingesting repository: smart-ai-healthcare-system       
+[06:19:29] INFO     [17] Ingesting repository: coderefine                       
+[06:19:30] INFO     [18] Ingesting repository: git_course                       
+[06:19:31] INFO     [19] Ingesting repository: devops_course-                   
+[06:19:32] INFO     Master profile is already up-to-date with GitHub and        
                     LinkedIn.                                                   
            INFO     Resume successfully passed all verification checks against  
                     master profile.                                             
@@ -40,38 +40,39 @@ Step 0.5: Checking inbox for candidate replies to pending inquiries...
 Step 1/5: Fetching fresh postings from all public job sources...
 Starting Job Discovery across sources: linkedin, internshala, unstop, 
 freshersworld, indian_portals, enterprise_careers, smartrecruiters, remotive, 
-arbeitnow, jobicy, himalayas, weworkremotely, python_org, greenhouse, lever...
+arbeitnow, jobicy, himalayas, python_org, greenhouse, lever...
            INFO     Executing fetcher for 'linkedin' (limit: 30)...             
            INFO     [linkedin] Fetching jobs from LinkedIn public search...     
-[13:16:08] WARNING  [linkedin] HTTP 429 for query Full Stack Developer Intern   
-           INFO     [linkedin] Successfully retrieved 20 jobs.                  
-           INFO     [linkedin] Ingested 20 raw jobs.                            
+           WARNING  [linkedin] HTTP 429 for query SDE Intern                    
+           WARNING  [linkedin] HTTP 429 for query Full Stack Developer Intern   
+           INFO     [linkedin] Successfully retrieved 10 jobs.                  
+           INFO     [linkedin] Ingested 10 raw jobs.                            
            INFO     Executing fetcher for 'internshala' (limit: 30)...          
            INFO     [internshala] Fetching student internships from             
                     Internshala...                                              
-[13:16:09] INFO     [internshala] Successfully retrieved 30 jobs.               
+[06:19:33] INFO     [internshala] Successfully retrieved 30 jobs.               
            INFO     [internshala] Ingested 30 raw jobs.                         
            INFO     Executing fetcher for 'unstop' (limit: 30)...               
            INFO     [unstop] Fetching student internships from Unstop...        
-[13:16:12] INFO     [unstop] Successfully retrieved 20 jobs.                    
+[06:19:35] INFO     [unstop] Successfully retrieved 20 jobs.                    
            INFO     [unstop] Ingested 20 raw jobs.                              
            INFO     Executing fetcher for 'freshersworld' (limit: 30)...        
            INFO     [freshersworld] Fetching fresher jobs from Freshersworld... 
-           INFO     [freshersworld] Successfully retrieved 0 jobs.              
-           INFO     [freshersworld] Ingested 0 raw jobs.                        
+[06:19:37] INFO     [freshersworld] Successfully retrieved 30 jobs.             
+           INFO     [freshersworld] Ingested 30 raw jobs.                       
            INFO     Executing fetcher for 'indian_portals' (limit: 30)...       
            INFO     [indian_portals] Fetching jobs across Indian portals        
                     (Foundit, TimesJobs, WorkIndia, Apna, Hirist)...            
-[13:16:14] INFO     [indian_portals] Successfully retrieved 0 jobs.             
+[06:19:40] INFO     [indian_portals] Successfully retrieved 0 jobs.             
            INFO     [indian_portals] Ingested 0 raw jobs.                       
            INFO     Executing fetcher for 'enterprise_careers' (limit: 30)...   
            INFO     [enterprise_careers] Querying 68 official enterprise career 
                     pages...                                                    
-[13:16:17] INFO     [enterprise_careers] Successfully retrieved 30 jobs.        
+           INFO     [enterprise_careers] Successfully retrieved 30 jobs.        
            INFO     [enterprise_careers] Ingested 30 raw jobs.                  
            INFO     Executing fetcher for 'smartrecruiters' (limit: 30)...      
            INFO     [smartrecruiters] Fetching from 7 company career portals... 
-[13:16:18] INFO     [smartrecruiters] Successfully retrieved 0 jobs.            
+[06:19:42] INFO     [smartrecruiters] Successfully retrieved 0 jobs.            
            INFO     [smartrecruiters] Ingested 0 raw jobs.                      
            INFO     Executing fetcher for 'remotive' (limit: 30)...             
            INFO     [remotive] Fetching jobs from Remotive API...               
@@ -79,39 +80,35 @@ arbeitnow, jobicy, himalayas, weworkremotely, python_org, greenhouse, lever...
            INFO     [remotive] Ingested 16 raw jobs.                            
            INFO     Executing fetcher for 'arbeitnow' (limit: 30)...            
            INFO     [arbeitnow] Fetching jobs from Arbeitnow API...             
-[13:16:19] INFO     [arbeitnow] Successfully retrieved 30 jobs.                 
+           INFO     [arbeitnow] Successfully retrieved 30 jobs.                 
            INFO     [arbeitnow] Ingested 30 raw jobs.                           
            INFO     Executing fetcher for 'jobicy' (limit: 30)...               
            INFO     [jobicy] Fetching jobs from Jobicy API...                   
            WARNING  [jobicy] HTTP 400 received for                              
                     https://jobicy.com/api/v2/remote-jobs                       
-           INFO     [jobicy] Successfully retrieved 30 jobs.                    
+[06:19:43] INFO     [jobicy] Successfully retrieved 30 jobs.                    
            INFO     [jobicy] Ingested 30 raw jobs.                              
            INFO     Executing fetcher for 'himalayas' (limit: 30)...            
            INFO     [himalayas] Fetching jobs from Himalayas API...             
            INFO     [himalayas] Successfully retrieved 20 jobs.                 
            INFO     [himalayas] Ingested 20 raw jobs.                           
-           INFO     Executing fetcher for 'weworkremotely' (limit: 30)...       
-           INFO     [weworkremotely] Fetching jobs from We Work Remotely RSS... 
-           INFO     [weworkremotely] Successfully retrieved 25 jobs.            
-           INFO     [weworkremotely] Ingested 25 raw jobs.                      
            INFO     Executing fetcher for 'python_org' (limit: 30)...           
            INFO     [python_org] Fetching jobs from python.org RSS feed...      
            INFO     [python_org] Successfully retrieved 20 jobs.                
            INFO     [python_org] Ingested 20 raw jobs.                          
            INFO     Executing fetcher for 'greenhouse' (limit: 30)...           
            INFO     [greenhouse] Fetching jobs for company 'canonical'...       
-[13:16:20] INFO     [greenhouse] Successfully retrieved 30 jobs.                
+           INFO     [greenhouse] Successfully retrieved 30 jobs.                
            INFO     [greenhouse] Ingested 30 raw jobs.                          
            INFO     Executing fetcher for 'lever' (limit: 30)...                
            INFO     [lever] Fetching jobs for company 'palantir'...             
-           INFO     [lever] Successfully retrieved 30 jobs.                     
+[06:19:44] INFO     [lever] Successfully retrieved 30 jobs.                     
            INFO     [lever] Ingested 30 raw jobs.                               
-           INFO     Deduplicated 301 raw jobs down to 280 unique postings.      
-[13:16:21] INFO     Hard filtering: 72 accepted, 208 rejected out of 280 jobs.  
-[13:16:24] INFO     Database sync complete: 11 newly inserted, 61 updated. Total
-                    active: 421                                                 
-          Discovered Opportunities (Accepted: 72 | Filtered Out: 208)           
+           INFO     Deduplicated 296 raw jobs down to 259 unique postings.      
+           INFO     Hard filtering: 76 accepted, 183 rejected out of 259 jobs.  
+[06:19:46] INFO     Database sync complete: 23 newly inserted, 53 updated. Total
+                    active: 444                                                 
+          Discovered Opportunities (Accepted: 76 | Filtered Out: 183)           
 ┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
 ┃ Title         ┃ Company       ┃ Location      ┃ Source      ┃ URL            ┃
 ┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
@@ -122,42 +119,12 @@ arbeitnow, jobicy, himalayas, weworkremotely, python_org, greenhouse, lever...
 │ Backend       │ Fam           │ Bengaluru,    │ linkedin    │ https://in.li… │
 │ Engineering   │               │ Karnataka,    │             │                │
 │ Intern        │               │ ...           │             │                │
-│ Software      │ Electronic    │ Hyderabad,    │ linkedin    │ https://in.li… │
-│ Engineering   │ Arts (EA)     │ Telangana,    │             │                │
-│ Intern        │               │ ...           │             │                │
-│ Intern-1      │ GE Vernova    │ Greater       │ linkedin    │ https://in.li… │
-│               │               │ Hyderabad     │             │                │
-│               │               │ Area          │             │                │
-│ Digital       │ GE Vernova    │ Greater       │ linkedin    │ https://in.li… │
-│ Technology    │               │ Hyderabad     │             │                │
-│ Intern        │               │ Area          │             │                │
-│ AI Engineer   │ RecruitBots   │ Hyderabad,    │ linkedin    │ https://in.li… │
-│ Intern        │ AI            │ Telangana,    │             │                │
-│               │               │ ...           │             │                │
-│ Management    │ Dr. Reddy's   │ Hyderabad,    │ linkedin    │ https://in.li… │
-│ Intern - DPEx │ Laboratories  │ Telangana,    │             │                │
-│ RA            │               │ ...           │             │                │
-│ Software Dev  │ Amazon        │ Hyderabad,    │ linkedin    │ https://in.li… │
-│ Engineer I,   │               │ Telangana,    │             │                │
-│ Amazon ...    │               │ ...           │             │                │
-│ .Net          │ Crowe         │ Greater       │ linkedin    │ https://in.li… │
-│ Developer     │ Capabilities  │ Hyderabad     │             │                │
-│ Apprentice    │ Center –      │ Area          │             │                │
-│               │ India         │               │             │                │
-│ Associate     │ NTT DATA,     │ Greater       │ linkedin    │ https://in.li… │
-│ Software      │ Inc.          │ Hyderabad     │             │                │
-│ Development   │               │ Area          │             │                │
-│ E...          │               │               │             │                │
-│ Engineer-PPAT │ Qualcomm      │ Greater       │ linkedin    │ https://in.li… │
-│               │               │ Hyderabad     │             │                │
-│               │               │ Area          │             │                │
-│ Work From     │ Pledge India  │ Remote / Work │ internshala │ https://inter… │
-│ Home Part     │ Foundation    │ From Home     │             │                │
-│ Time          │               │               │             │                │
-│ Softwar...    │               │               │             │                │
-│ Work From     │ Oblytech      │ Remote / Work │ internshala │ https://inter… │
-│ Home Software │ India Private │ From Home     │             │                │
-│ Developm...   │ Limited       │               │             │                │
+│ Work From     │ Women First   │ Remote / Work │ internshala │ https://inter… │
+│ Home Software │ India         │ From Home     │             │                │
+│ Developm...   │ Foundation    │               │             │                │
+│ Work From     │ The           │ Remote / Work │ internshala │ https://inter… │
+│ Home Software │ Proeducator   │ From Home     │             │                │
+│ Developm...   │               │               │             │                │
 │ Work From     │ Hope Behind   │ Remote / Work │ internshala │ https://inter… │
 │ Home Part     │ Tails         │ From Home     │             │                │
 │ Time          │ Foundation    │               │             │                │
@@ -165,31 +132,64 @@ arbeitnow, jobicy, himalayas, weworkremotely, python_org, greenhouse, lever...
 │ Work From     │ Nayepankh     │ Remote / Work │ internshala │ https://inter… │
 │ Home Software │ Foundation    │ From Home     │             │                │
 │ Developm...   │               │               │             │                │
-│ Work From     │ The           │ Remote / Work │ internshala │ https://inter… │
-│ Home Software │ Proeducator   │ From Home     │             │                │
+│ Work From     │ Quickhyre     │ Remote / Work │ internshala │ https://inter… │
+│ Home Software │               │ From Home     │             │                │
 │ Developm...   │               │               │             │                │
-│ Work From     │ Women First   │ Remote / Work │ internshala │ https://inter… │
-│ Home Software │ India         │ From Home     │             │                │
-│ Developm...   │ Foundation    │               │             │                │
-│ Work From     │ Basti Ki      │ Remote / Work │ internshala │ https://inter… │
-│ Home Python   │ Pathshala     │ From Home     │             │                │
-│ Developmen... │ Foundation    │               │             │                │
+│ Work From     │ Oblytech      │ Remote / Work │ internshala │ https://inter… │
+│ Home Software │ India Private │ From Home     │             │                │
+│ Developm...   │ Limited       │               │             │                │
+│ Work From     │ Pledge India  │ Remote / Work │ internshala │ https://inter… │
+│ Home Part     │ Foundation    │ From Home     │             │                │
+│ Time          │               │               │             │                │
+│ Softwar...    │               │               │             │                │
 │ Work From     │ Inamigos      │ Remote / Work │ internshala │ https://inter… │
 │ Home Ai Web   │ Foundation    │ From Home     │             │                │
 │ Developmen... │               │               │             │                │
+│ Work From     │ Basti Ki      │ Remote / Work │ internshala │ https://inter… │
+│ Home Python   │ Pathshala     │ From Home     │             │                │
+│ Developmen... │ Foundation    │               │             │                │
 │ Work From     │ Ten           │ Remote / Work │ internshala │ https://inter… │
 │ Home Software │               │ From Home     │             │                │
 │ Developm...   │               │               │             │                │
+│ Work From     │ Diffzene      │ Remote / Work │ internshala │ https://inter… │
+│ Home Python   │               │ From Home     │             │                │
+│ Developmen... │               │               │             │                │
+│ Work From     │ Diffzene      │ Remote / Work │ internshala │ https://inter… │
+│ Home Java     │               │ From Home     │             │                │
+│ Development   │               │               │             │                │
+│ ...           │               │               │             │                │
+│ Work From     │ Evolvra       │ Remote / Work │ internshala │ https://inter… │
+│ Home Java     │               │ From Home     │             │                │
+│ Development   │               │               │             │                │
+│ ...           │               │               │             │                │
+│ Work From     │ Evolvra       │ Remote / Work │ internshala │ https://inter… │
+│ Home Python   │               │ From Home     │             │                │
+│ Developmen... │               │               │             │                │
+│ Work From     │ Recif Ai      │ Remote / Work │ internshala │ https://inter… │
+│ Home Software │               │ From Home     │             │                │
+│ Developm...   │               │               │             │                │
+│ Work From     │ Basti Ki      │ Remote / Work │ internshala │ https://inter… │
+│ Home Java     │ Pathshala     │ From Home     │             │                │
+│ Development   │ Foundation    │               │             │                │
+│ ...           │               │               │             │                │
+│ Work From     │ Women First   │ Remote / Work │ internshala │ https://inter… │
+│ Home Java     │ India         │ From Home     │             │                │
+│ Development   │ Foundation    │               │             │                │
+│ ...           │               │               │             │                │
+│ Work From     │ Codeatrix     │ Remote / Work │ internshala │ https://inter… │
+│ Home Full     │               │ From Home     │             │                │
+│ Stack         │               │               │             │                │
+│ Develo...     │               │               │             │                │
 └───────────────┴───────────────┴───────────────┴─────────────┴────────────────┘
-... and 52 more jobs displayed
+... and 56 more jobs displayed
 
-Sync Summary: 11 new jobs inserted, 61 updated. Total active in SQLite 
-(data/tracker.db): 421.
+Sync Summary: 23 new jobs inserted, 53 updated. Total active in SQLite 
+(data/tracker.db): 444.
 
 Step 2/5: Scoring opportunities against student profile (Threshold 70+)...
-Matching 421 jobs against profile for Ruchith Macha (Shortlist: top 20 by vector
+Matching 444 jobs against profile for Ruchith Macha (Shortlist: top 20 by vector
 similarity | Threshold: 70/100)...
-           INFO     Vector shortlisting complete: evaluated 414 jobs, selected  
+           INFO     Vector shortlisting complete: evaluated 420 jobs, selected  
                     top 20 (score range: 0.07 - 0.03)                           
            INFO     Updated 7 qualified jobs to 'shortlisted' status in         
                     database.                                                   
@@ -203,164 +203,33 @@ similarity | Threshold: 70/100)...
 │   #1 │ 80/100 │ Research   │ TGScope    │ Python    │ None       │ Strong    │
 │      │        │ Engineer,  │            │           │            │ Match     │
 │      │        │ Multiling… │            │           │            │           │
-│   #2 │ 78/100 │ ML         │ Micro1     │ Python    │ None       │ Strong    │
+│   #2 │ 79/100 │ ML         │ Micro1     │ Python    │ None       │ Strong    │
 │      │        │ Engineer   │            │           │            │ Match     │
-│   #3 │ 76/100 │ Junior     │ HFT        │ Python    │ None       │ Strong    │
+│   #3 │ 77/100 │ Junior     │ HFT        │ Python    │ None       │ Strong    │
 │      │        │ Machine    │ Architect… │           │            │ Match     │
 │      │        │ Learning   │            │           │            │           │
 │      │        │ Engine     │            │           │            │           │
-│   #4 │ 76/100 │ Cloud      │ OneImaging │ PowerShe… │ None       │ Strong    │
-│      │        │ Systems    │            │ Python,   │            │ Match     │
-│      │        │ Administr… │            │ Shell     │            │           │
-│   #5 │ 75/100 │ Backend    │ UNICEF     │ Java,     │ Kafka      │ Strong    │
+│   #4 │ 77/100 │ ML         │ micro1     │ Python    │ None       │ Strong    │
+│      │        │ Engineer   │            │           │            │ Match     │
+│   #5 │ 76/100 │ Backend    │ UNICEF     │ Java,     │ Kafka      │ Strong    │
 │      │        │ Software   │            │ Python,   │            │ Match     │
 │      │        │ Engineeri… │            │ TypeScri… │            │           │
-│   #6 │ 72/100 │ Full-Stack │ Fluence    │ Docker,   │ AWS,       │ Good      │
-│      │        │ Developer  │ Internati… │ Java,     │ Next.Js    │ Match     │
-│      │        │            │ Inc.       │ JavaScri… │            │           │
-│      │        │            │            │ TypeScri… │            │           │
-│   #7 │ 72/100 │ Software   │ Askable    │ Docker,   │ Go, Rust   │ Good      │
+│   #6 │ 73/100 │ Software   │ Askable    │ Docker,   │ Go, Rust   │ Good      │
 │      │        │ Engineer,  │            │ Java,     │            │ Match     │
 │      │        │ AI Coding  │            │ Python,   │            │           │
 │      │        │ T          │            │ TypeScri… │            │           │
+│   #7 │ 72/100 │ Full-Stack │ Fluence    │ Docker,   │ AWS,       │ Good      │
+│      │        │ Developer  │ Internati… │ Java,     │ Next.Js    │ Match     │
+│      │        │            │ Inc.       │ JavaScri… │            │           │
+│      │        │            │            │ TypeScri… │            │           │
 └──────┴────────┴────────────┴────────────┴───────────┴────────────┴───────────┘
 
 Matching Summary: 7 jobs met the 70+ score threshold and were marked as 
 'shortlisted' in SQLite.
 
 Step 3/5: Generating daily HTML email digest and attaching tailored resumes...
-Preparing HTML email digest for 10 qualified jobs (Threshold: 70+)...
-  Auto-tailoring resume for #1: Canonical - Embedded & Desktop Linux Systems 
-Engineer - Optimisation...
-           INFO     Preparing tailored application packet in:                   
-                    data/output/canonical_embedded_desktop_linux_systems_enginee
-                    r_                                                          
-           INFO     Resume successfully passed all verification checks against  
-                    master profile.                                             
-           INFO     Tailored resume generated for Canonical - Embedded & Desktop
-                    Linux Systems Engineer - Optimisation (ATS Score: 85%, 1    
-                    matched skills).                                            
-           INFO     Saved PDF resume to                                         
-                    data/output/canonical_embedded_desktop_linux_systems_enginee
-                    r_/RuchithMacha_EmbeddedDesktopLinuxSystemsEngineerOptimisat
-                    ion_Canonical.pdf                                           
-           INFO     Saved PDF resume to                                         
-                    data/output/canonical_embedded_desktop_linux_systems_enginee
-                    r_/tailored_resume.pdf                                      
-           INFO     Saved DOCX resume to                                        
-                    data/output/canonical_embedded_desktop_linux_systems_enginee
-                    r_/RuchithMacha_EmbeddedDesktopLinuxSystemsEngineerOptimisat
-                    ion_Canonical.docx                                          
-           INFO     Saved DOCX resume to                                        
-                    data/output/canonical_embedded_desktop_linux_systems_enginee
-                    r_/tailored_resume.docx                                     
-           INFO     Cover letter PDF saved to:                                  
-                    data/output/canonical_embedded_desktop_linux_systems_enginee
-                    r_/cover_letter.pdf                                         
-           INFO     Cover letter DOCX saved to:                                 
-                    data/output/canonical_embedded_desktop_linux_systems_enginee
-                    r_/cover_letter.docx                                        
-           INFO     Cover letter TXT saved to:                                  
-                    data/output/canonical_embedded_desktop_linux_systems_enginee
-                    r_/cover_letter.txt                                         
-           INFO     Updated status for job a0eb7f4bde2f9755 to 'tailored' with  
-                    ATS score 85%.                                              
-  Auto-tailoring resume for #2: Canonical - Embedded Devices Software Solution 
-Sales - All Roles...
-           INFO     Preparing tailored application packet in:                   
-                    data/output/canonical_embedded_devices_software_solution_sal
-                    es                                                          
-           INFO     Resume successfully passed all verification checks against  
-                    master profile.                                             
-           INFO     Tailored resume generated for Canonical - Embedded Devices  
-                    Software Solution Sales - All Roles (ATS Score: 85%, 0      
-                    matched skills).                                            
-           INFO     Saved PDF resume to                                         
-                    data/output/canonical_embedded_devices_software_solution_sal
-                    es/RuchithMacha_EmbeddedDevicesSoftwareSolutionSalesAllRoles
-                    _Canonical.pdf                                              
-           INFO     Saved PDF resume to                                         
-                    data/output/canonical_embedded_devices_software_solution_sal
-                    es/tailored_resume.pdf                                      
-           INFO     Saved DOCX resume to                                        
-                    data/output/canonical_embedded_devices_software_solution_sal
-                    es/RuchithMacha_EmbeddedDevicesSoftwareSolutionSalesAllRoles
-                    _Canonical.docx                                             
-           INFO     Saved DOCX resume to                                        
-                    data/output/canonical_embedded_devices_software_solution_sal
-                    es/tailored_resume.docx                                     
-           INFO     Cover letter PDF saved to:                                  
-                    data/output/canonical_embedded_devices_software_solution_sal
-                    es/cover_letter.pdf                                         
-           INFO     Cover letter DOCX saved to:                                 
-                    data/output/canonical_embedded_devices_software_solution_sal
-                    es/cover_letter.docx                                        
-           INFO     Cover letter TXT saved to:                                  
-                    data/output/canonical_embedded_devices_software_solution_sal
-                    es/cover_letter.txt                                         
-           INFO     Updated status for job 9136c672df9f9c92 to 'tailored' with  
-                    ATS score 85%.                                              
-  Auto-tailoring resume for #3: Canonical - Community Engineer (multiple roles 
-and seniority levels)...
-           INFO     Preparing tailored application packet in:                   
-                    data/output/canonical_community_engineer_multiple_roles_and_
-                    se                                                          
-           INFO     Resume successfully passed all verification checks against  
-                    master profile.                                             
-           INFO     Tailored resume generated for Canonical - Community Engineer
-                    (multiple roles and seniority levels) (ATS Score: 85%, 0    
-                    matched skills).                                            
-           INFO     Saved PDF resume to                                         
-                    data/output/canonical_community_engineer_multiple_roles_and_
-                    se/RuchithMacha_CommunityEngineerMultipleRolesAndSeniorityLe
-                    vels_Canonical.pdf                                          
-           INFO     Saved PDF resume to                                         
-                    data/output/canonical_community_engineer_multiple_roles_and_
-                    se/tailored_resume.pdf                                      
-           INFO     Saved DOCX resume to                                        
-                    data/output/canonical_community_engineer_multiple_roles_and_
-                    se/RuchithMacha_CommunityEngineerMultipleRolesAndSeniorityLe
-                    vels_Canonical.docx                                         
-           INFO     Saved DOCX resume to                                        
-                    data/output/canonical_community_engineer_multiple_roles_and_
-                    se/tailored_resume.docx                                     
-           INFO     Cover letter PDF saved to:                                  
-                    data/output/canonical_community_engineer_multiple_roles_and_
-                    se/cover_letter.pdf                                         
-           INFO     Cover letter DOCX saved to:                                 
-                    data/output/canonical_community_engineer_multiple_roles_and_
-                    se/cover_letter.docx                                        
-           INFO     Cover letter TXT saved to:                                  
-                    data/output/canonical_community_engineer_multiple_roles_and_
-                    se/cover_letter.txt                                         
-           INFO     Updated status for job 73cf7af2e4867370 to 'tailored' with  
-                    ATS score 85%.                                              
-  Auto-tailoring resume for #4: Bybit - Animator Intern...
-           INFO     Preparing tailored application packet in:                   
-                    data/output/bybit_animator_intern                           
-           INFO     Resume successfully passed all verification checks against  
-                    master profile.                                             
-           INFO     Tailored resume generated for Bybit - Animator Intern (ATS  
-                    Score: 85%, 0 matched skills).                              
-           INFO     Saved PDF resume to                                         
-                    data/output/bybit_animator_intern/RuchithMacha_AnimatorInter
-                    n_Bybit.pdf                                                 
-           INFO     Saved PDF resume to                                         
-                    data/output/bybit_animator_intern/tailored_resume.pdf       
-           INFO     Saved DOCX resume to                                        
-                    data/output/bybit_animator_intern/RuchithMacha_AnimatorInter
-                    n_Bybit.docx                                                
-           INFO     Saved DOCX resume to                                        
-                    data/output/bybit_animator_intern/tailored_resume.docx      
-           INFO     Cover letter PDF saved to:                                  
-                    data/output/bybit_animator_intern/cover_letter.pdf          
-           INFO     Cover letter DOCX saved to:                                 
-                    data/output/bybit_animator_intern/cover_letter.docx         
-           INFO     Cover letter TXT saved to:                                  
-                    data/output/bybit_animator_intern/cover_letter.txt          
-           INFO     Updated status for job ea61979de66030d3 to 'tailored' with  
-                    ATS score 85%.                                              
-  Auto-tailoring resume for #5: TGScope - Internet Measurement Researcher 
+Preparing HTML email digest for 3 qualified jobs (Threshold: 70+)...
+  Auto-tailoring resume for #1: TGScope - Internet Measurement Researcher 
 (Censorship & Proxies)...
            INFO     Preparing tailored application packet in:                   
                     data/output/tgscope_internet_measurement_researcher_censorsh
@@ -369,7 +238,7 @@ and seniority levels)...
            INFO     Tailored resume generated for TGScope - Internet Measurement
                     Researcher (Censorship & Proxies) (ATS Score: 100%, 2       
                     matched skills).                                            
-[13:16:25] INFO     Saved PDF resume to                                         
+           INFO     Saved PDF resume to                                         
                     data/output/tgscope_internet_measurement_researcher_censorsh
                     /RuchithMacha_InternetMeasurementResearcherCensorshipProxies
                     _Tgscope.pdf                                                
@@ -394,103 +263,149 @@ and seniority levels)...
                     /cover_letter.txt                                           
            INFO     Updated status for job 024e327480081350 to 'tailored' with  
                     ATS score 100%.                                             
-  Auto-tailoring resume for #6: SimpleTiger - Web Developer: WordPress & HubSpot
-(U.S. Based, Remote Contractor)...
+  Auto-tailoring resume for #2: Canonical - Distributed Systems Engineer...
            INFO     Preparing tailored application packet in:                   
-                    data/output/simpletiger_web_developer_wordpress_hubspot_u_s_
-                    base                                                        
+                    data/output/canonical_distributed_systems_engineer          
            INFO     Resume successfully passed all verification checks against  
                     master profile.                                             
-           INFO     Tailored resume generated for SimpleTiger - Web Developer:  
-                    WordPress & HubSpot (U.S. Based, Remote Contractor) (ATS    
-                    Score: 100%, 3 matched skills).                             
+           INFO     Tailored resume generated for Canonical - Distributed       
+                    Systems Engineer (ATS Score: 85%, 1 matched skills).        
            INFO     Saved PDF resume to                                         
-                    data/output/simpletiger_web_developer_wordpress_hubspot_u_s_
-                    base/RuchithMacha_WebDeveloperWordpressHubspotUSBasedRemoteC
-                    ontractor_Simpletiger.pdf                                   
+                    data/output/canonical_distributed_systems_engineer/RuchithMa
+                    cha_DistributedSystemsEngineer_Canonical.pdf                
            INFO     Saved PDF resume to                                         
-                    data/output/simpletiger_web_developer_wordpress_hubspot_u_s_
-                    base/tailored_resume.pdf                                    
+                    data/output/canonical_distributed_systems_engineer/tailored_
+                    resume.pdf                                                  
            INFO     Saved DOCX resume to                                        
-                    data/output/simpletiger_web_developer_wordpress_hubspot_u_s_
-                    base/RuchithMacha_WebDeveloperWordpressHubspotUSBasedRemoteC
-                    ontractor_Simpletiger.docx                                  
+                    data/output/canonical_distributed_systems_engineer/RuchithMa
+                    cha_DistributedSystemsEngineer_Canonical.docx               
            INFO     Saved DOCX resume to                                        
-                    data/output/simpletiger_web_developer_wordpress_hubspot_u_s_
-                    base/tailored_resume.docx                                   
+                    data/output/canonical_distributed_systems_engineer/tailored_
+                    resume.docx                                                 
            INFO     Cover letter PDF saved to:                                  
-                    data/output/simpletiger_web_developer_wordpress_hubspot_u_s_
-                    base/cover_letter.pdf                                       
+                    data/output/canonical_distributed_systems_engineer/cover_let
+                    ter.pdf                                                     
            INFO     Cover letter DOCX saved to:                                 
-                    data/output/simpletiger_web_developer_wordpress_hubspot_u_s_
-                    base/cover_letter.docx                                      
+                    data/output/canonical_distributed_systems_engineer/cover_let
+                    ter.docx                                                    
            INFO     Cover letter TXT saved to:                                  
-                    data/output/simpletiger_web_developer_wordpress_hubspot_u_s_
-                    base/cover_letter.txt                                       
-           INFO     Updated status for job 7c26a21c136f2d62 to 'tailored' with  
-                    ATS score 100%.                                             
-  Auto-tailoring resume for #7: Toptal - Cryptography Specialist for AI lab...
-           INFO     Preparing tailored application packet in:                   
-                    data/output/toptal_cryptography_specialist_for_ai_lab       
-           INFO     Resume successfully passed all verification checks against  
-                    master profile.                                             
-           INFO     Tailored resume generated for Toptal - Cryptography         
-                    Specialist for AI lab (ATS Score: 85%, 2 matched skills).   
-           INFO     Saved PDF resume to                                         
-                    data/output/toptal_cryptography_specialist_for_ai_lab/Ruchit
-                    hMacha_CryptographySpecialistForAiLab_Toptal.pdf            
-           INFO     Saved PDF resume to                                         
-                    data/output/toptal_cryptography_specialist_for_ai_lab/tailor
-                    ed_resume.pdf                                               
-           INFO     Saved DOCX resume to                                        
-                    data/output/toptal_cryptography_specialist_for_ai_lab/Ruchit
-                    hMacha_CryptographySpecialistForAiLab_Toptal.docx           
-           INFO     Saved DOCX resume to                                        
-                    data/output/toptal_cryptography_specialist_for_ai_lab/tailor
-                    ed_resume.docx                                              
-           INFO     Cover letter PDF saved to:                                  
-                    data/output/toptal_cryptography_specialist_for_ai_lab/cover_
-                    letter.pdf                                                  
-           INFO     Cover letter DOCX saved to:                                 
-                    data/output/toptal_cryptography_specialist_for_ai_lab/cover_
-                    letter.docx                                                 
-           INFO     Cover letter TXT saved to:                                  
-                    data/output/toptal_cryptography_specialist_for_ai_lab/cover_
-                    letter.txt                                                  
-           INFO     Updated status for job 38a7053e1be5c04e to 'tailored' with  
+                    data/output/canonical_distributed_systems_engineer/cover_let
+                    ter.txt                                                     
+           INFO     Updated status for job ca97c17128abbcd2 to 'tailored' with  
                     ATS score 85%.                                              
-  Auto-tailoring resume for #8: Camunda - Forward Deployed Engineer...
+  Auto-tailoring resume for #3: Canonical - Associate Linux Support Engineer...
            INFO     Preparing tailored application packet in:                   
-                    data/output/camunda_forward_deployed_engineer               
+                    data/output/canonical_associate_linux_support_engineer      
            INFO     Resume successfully passed all verification checks against  
                     master profile.                                             
-           INFO     Tailored resume generated for Camunda - Forward Deployed    
-                    Engineer (ATS Score: 100%, 1 matched skills).               
+           INFO     Tailored resume generated for Canonical - Associate Linux   
+                    Support Engineer (ATS Score: 85%, 1 matched skills).        
            INFO     Saved PDF resume to                                         
-                    data/output/camunda_forward_deployed_engineer/RuchithMacha_F
-                    orwardDeployedEngineer_Camunda.pdf                          
+                    data/output/canonical_associate_linux_support_engineer/Ruchi
+                    thMacha_AssociateLinuxSupportEngineer_Canonical.pdf         
            INFO     Saved PDF resume to                                         
-                    data/output/camunda_forward_deployed_engineer/tailored_resum
-                    e.pdf                                                       
+                    data/output/canonical_associate_linux_support_engineer/tailo
+                    red_resume.pdf                                              
            INFO     Saved DOCX resume to                                        
-                    data/output/camunda_forward_deployed_engineer/RuchithMacha_F
-                    orwardDeployedEngineer_Camunda.docx                         
+                    data/output/canonical_associate_linux_support_engineer/Ruchi
+                    thMacha_AssociateLinuxSupportEngineer_Canonical.docx        
            INFO     Saved DOCX resume to                                        
-                    data/output/camunda_forward_deployed_engineer/tailored_resum
-                    e.docx                                                      
+                    data/output/canonical_associate_linux_support_engineer/tailo
+                    red_resume.docx                                             
            INFO     Cover letter PDF saved to:                                  
-                    data/output/camunda_forward_deployed_engineer/cover_letter.p
-                    df                                                          
+                    data/output/canonical_associate_linux_support_engineer/cover
+                    _letter.pdf                                                 
            INFO     Cover letter DOCX saved to:                                 
-                    data/output/camunda_forward_deployed_engineer/cover_letter.d
-                    ocx                                                         
+                    data/output/canonical_associate_linux_support_engineer/cover
+                    _letter.docx                                                
            INFO     Cover letter TXT saved to:                                  
-                    data/output/camunda_forward_deployed_engineer/cover_letter.t
-                    xt                                                          
-           INFO     Updated status for job fe9c57036a3891da to 'tailored' with  
-                    ATS score 100%.                                             
-  Auto-tailoring resume for #9: TGScope - Research Engineer, Multilingual 
-Semantic Search...
+                    data/output/canonical_associate_linux_support_engineer/cover
+                    _letter.txt                                                 
+           INFO     Updated status for job 17d3c2cb9a03daf8 to 'tailored' with  
+                    ATS score 85%.                                              
+           INFO     Saved daily email HTML preview to:                          
+                    data/output/daily_email_preview.html                        
+[DIGEST] Email preview saved to: data/output/daily_email_preview.html
+[DIGEST] Mode: Offline/Preview (no GMAIL_APP_PASSWORD configured). 3 jobs prepared.
+[NOTE] Set GMAIL_APP_PASSWORD in your .env to enable automatic inbox delivery.
+
+[PASS] Daily Email Digest Generation Complete!
+Preview saved to: data/output/daily_email_preview.html
+Approval mapping saved to: 
+/home/runner/work/job-search-agent/job-search-agent/data/output/latest_digest.js
+on
+
+To approve applications, run: python main.py approve 1, 2
+
+Step 4/5: Generating tracker digest and readying application queue...
+           INFO     Daily digest report saved to: data/daily_digest.md          
+
+
+              Daily Job Search Digest - Sunday, November 29, 2026               
+
+Candidate: Ruchith Macha                                                        
+
+[PIPELINE] Pipeline Overview                                                    
+
+ • Total Opportunities Tracked: 444                                             
+ • In Progress (Shortlisted/Tailored): 22                                       
+ • Submitted Applications: 1                                                    
+ • Active Interviews/Offers: 0                                                  
+
+[ACTIONS] Action Items (Next Steps)                                             
+
+Ready for Tailoring:                                                            
+
+ • TGScope - Research Engineer, Multilingual Semantic Search (a929df16) -> Run  
+   python main.py tailor a929df16                                               
+ • Micro1 - ML Engineer (815a56a6) -> Run python main.py tailor 815a56a6        
+ • micro1 - ML Engineer (1af903d9) -> Run python main.py tailor 1af903d9        
+ • HFT Architecture - Junior Machine Learning Engineer (a0723191) -> Run python 
+   main.py tailor a0723191                                                      
+ • UNICEF - Backend Software Engineering (cfec93e9) -> Run python main.py tailor
+   cfec93e9                                                                     
+ • Askable - Software Engineer, AI Coding Tasks (cfcd9865) -> Run python main.py
+   tailor cfcd9865                                                              
+ • Fluence International, Inc. - Full-Stack Developer (f48b2fd3) -> Run python  
+   main.py tailor f48b2fd3                                                      
+ • Brafton - Full Stack Developer (Frontend-Focused) - Mexico (9a99eb28) -> Run 
+   python main.py tailor 9a99eb28                                               
+ • Pleo - Analytics Engineer (e14091de) -> Run python main.py tailor e14091de   
+ • BetterHelp - Full Stack Software Engineer (8deadf4d) -> Run python main.py   
+   tailor 8deadf4d                                                              
+
+Tailored & Ready for Pre-fill / Review:                                         
+
+ • Canonical - Embedded & Desktop Linux Systems Engineer - Optimisation         
+   (a0eb7f4b) -> Run python main.py prefill a0eb7f4b                            
+ • Canonical - Embedded Devices Software Solution Sales - All Roles (9136c672)  
+   -> Run python main.py prefill 9136c672                                       
+ • Canonical - Community Engineer (multiple roles and seniority levels)         
+   (73cf7af2) -> Run python main.py prefill 73cf7af2                            
+ • TGScope - Internet Measurement Researcher (Censorship & Proxies) (024e3274)  
+   -> Run python main.py prefill 024e3274                                       
+ • Camunda - Forward Deployed Engineer (fe9c5703) -> Run python main.py prefill 
+   fe9c5703                                                                     
+ • Roboflow - Forward Deployed Engineer (176d9351) -> Run python main.py prefill
+   176d9351                                                                     
+ • Canonical - Cloud Support Engineer (398849f2) -> Run python main.py prefill  
+   398849f2                                                                     
+ • Canonical - Distributed Systems Engineer (ca97c171) -> Run python main.py    
+   prefill ca97c171                                                             
+ • Canonical - Associate Linux Support Engineer (17d3c2cb) -> Run python main.py
+   prefill 17d3c2cb                                                             
+
+[APPLICATIONS] Active Submitted Applications                                    
+
+ • Mastercard - Software Engineer II (Source: enterprise_careers) Portal Link   
+Daily digest saved to: 
+/home/runner/work/job-search-agent/job-search-agent/data/daily_digest.md
+
+Step 5/5: Executing autonomous job application process (Target: top 2 
+positions)...
+
+Completing application for: TGScope - Research Engineer, Multilingual Semantic 
+Search (Match: 80%)...
            INFO     Preparing tailored application packet in:                   
                     data/output/tgscope_research_engineer_multilingual_semantic_
            INFO     Resume successfully passed all verification checks against  
@@ -523,121 +438,16 @@ Semantic Search...
                     /cover_letter.txt                                           
            INFO     Updated status for job a929df164acd9827 to 'tailored' with  
                     ATS score 100%.                                             
-  Auto-tailoring resume for #10: Roboflow - Forward Deployed Engineer...
-           INFO     Preparing tailored application packet in:                   
-                    data/output/roboflow_forward_deployed_engineer              
-           INFO     Resume successfully passed all verification checks against  
-                    master profile.                                             
-           INFO     Tailored resume generated for Roboflow - Forward Deployed   
-                    Engineer (ATS Score: 98%, 0 matched skills).                
-           INFO     Saved PDF resume to                                         
-                    data/output/roboflow_forward_deployed_engineer/RuchithMacha_
-                    ForwardDeployedEngineer_Roboflow.pdf                        
-           INFO     Saved PDF resume to                                         
-                    data/output/roboflow_forward_deployed_engineer/tailored_resu
-                    me.pdf                                                      
-           INFO     Saved DOCX resume to                                        
-                    data/output/roboflow_forward_deployed_engineer/RuchithMacha_
-                    ForwardDeployedEngineer_Roboflow.docx                       
-           INFO     Saved DOCX resume to                                        
-                    data/output/roboflow_forward_deployed_engineer/tailored_resu
-                    me.docx                                                     
-           INFO     Cover letter PDF saved to:                                  
-                    data/output/roboflow_forward_deployed_engineer/cover_letter.
-                    pdf                                                         
-           INFO     Cover letter DOCX saved to:                                 
-                    data/output/roboflow_forward_deployed_engineer/cover_letter.
-                    docx                                                        
-           INFO     Cover letter TXT saved to:                                  
-                    data/output/roboflow_forward_deployed_engineer/cover_letter.
-                    txt                                                         
-           INFO     Updated status for job 176d9351253760d1 to 'tailored' with  
-                    ATS score 98%.                                              
-           INFO     Saved daily email HTML preview to:                          
-                    data/output/daily_email_preview.html                        
-[DIGEST] Email preview saved to: data/output/daily_email_preview.html
-[DIGEST] Mode: Offline/Preview (no GMAIL_APP_PASSWORD configured). 10 jobs prepared.
-[NOTE] Set GMAIL_APP_PASSWORD in your .env to enable automatic inbox delivery.
+  Tailored ATS resume (>85%) and cover letter generated for TGScope.
+  Executing automated browser application on TGScope's official portal...
+  [adapter] Using 'generic' adapter for TGScope (https://www.python.org/jobs/8211/...)
+  filled 0 fields, 0 unknown required
+  [manual] TGScope: Email application required: send resume to tgscope.connect%40gmail.com
+  [NEEDS MANUAL] TGScope requires manual candidate action (login wall / 
+CAPTCHA). Direct portal link: https://www.python.org/jobs/8211/
 
-[PASS] Daily Email Digest Generation Complete!
-Preview saved to: data/output/daily_email_preview.html
-Approval mapping saved to: 
-/home/runner/work/job-search-agent/job-search-agent/data/output/latest_digest.js
-on
-
-To approve applications, run: python main.py approve 1, 2
-
-Step 4/5: Generating tracker digest and readying application queue...
-           INFO     Daily digest report saved to: data/daily_digest.md          
-
-
-             Daily Job Search Digest - Saturday, November 28, 2026              
-
-Candidate: Ruchith Macha                                                        
-
-[PIPELINE] Pipeline Overview                                                    
-
- • Total Opportunities Tracked: 421                                             
- • In Progress (Shortlisted/Tailored): 26                                       
- • Submitted Applications: 1                                                    
- • Active Interviews/Offers: 0                                                  
-
-[ACTIONS] Action Items (Next Steps)                                             
-
-Ready for Tailoring:                                                            
-
- • Micro1 - ML Engineer (815a56a6) -> Run python main.py tailor 815a56a6        
- • OneImaging - Cloud Systems Administrator (53b91cfa) -> Run python main.py    
-   tailor 53b91cfa                                                              
- • micro1 - ML Engineer (1af903d9) -> Run python main.py tailor 1af903d9        
- • HFT Architecture - Junior Machine Learning Engineer (a0723191) -> Run python 
-   main.py tailor a0723191                                                      
- • Vertex Marketing Group - Distribution Engineer (789e0f17) -> Run python      
-   main.py tailor 789e0f17                                                      
- • UNICEF - Backend Software Engineering (cfec93e9) -> Run python main.py tailor
-   cfec93e9                                                                     
- • Askable - Software Engineer, AI Coding Tasks (cfcd9865) -> Run python main.py
-   tailor cfcd9865                                                              
- • Fluence International, Inc. - Full-Stack Developer (f48b2fd3) -> Run python  
-   main.py tailor f48b2fd3                                                      
- • Toptal - ML Inference Engineer – Terminal-Bench Task Designer (c48c4be7) ->  
-   Run python main.py tailor c48c4be7                                           
- • Brafton - Full Stack Developer (Frontend-Focused) - Mexico (9a99eb28) -> Run 
-   python main.py tailor 9a99eb28                                               
-
-Tailored & Ready for Pre-fill / Review:                                         
-
- • Canonical - Embedded & Desktop Linux Systems Engineer - Optimisation         
-   (a0eb7f4b) -> Run python main.py prefill a0eb7f4b                            
- • Canonical - Embedded Devices Software Solution Sales - All Roles (9136c672)  
-   -> Run python main.py prefill 9136c672                                       
- • Canonical - Community Engineer (multiple roles and seniority levels)         
-   (73cf7af2) -> Run python main.py prefill 73cf7af2                            
- • Bybit - Animator Intern (ea61979d) -> Run python main.py prefill ea61979d    
- • TGScope - Internet Measurement Researcher (Censorship & Proxies) (024e3274)  
-   -> Run python main.py prefill 024e3274                                       
- • SimpleTiger - Web Developer: WordPress & HubSpot (U.S. Based, Remote         
-   Contractor) (7c26a21c) -> Run python main.py prefill 7c26a21c                
- • Toptal - Cryptography Specialist for AI lab (38a7053e) -> Run python main.py 
-   prefill 38a7053e                                                             
- • Camunda - Forward Deployed Engineer (fe9c5703) -> Run python main.py prefill 
-   fe9c5703                                                                     
- • TGScope - Research Engineer, Multilingual Semantic Search (a929df16) -> Run  
-   python main.py prefill a929df16                                              
- • Roboflow - Forward Deployed Engineer (176d9351) -> Run python main.py prefill
-   176d9351                                                                     
-
-[APPLICATIONS] Active Submitted Applications                                    
-
- • Mastercard - Software Engineer II (Source: enterprise_careers) Portal Link   
-Daily digest saved to: 
-/home/runner/work/job-search-agent/job-search-agent/data/daily_digest.md
-
-Step 5/5: Executing autonomous job application process (Target: top 2 
-positions)...
-
-Completing application for: Micro1 - ML Engineer (Match: 78%)...
-           INFO     Preparing tailored application packet in:                   
+Completing application for: Micro1 - ML Engineer (Match: 79%)...
+[06:19:52] INFO     Preparing tailored application packet in:                   
                     data/output/micro1_ml_engineer                              
            INFO     Resume successfully passed all verification checks against  
                     master profile.                                             
@@ -669,52 +479,12 @@ Completing application for: Micro1 - ML Engineer (Match: 78%)...
   [NEEDS MANUAL] Micro1 requires manual candidate action (login wall / CAPTCHA).
 Direct portal link: https://www.python.org/jobs/8136/
 
-Completing application for: OneImaging - Cloud Systems Administrator (Match: 
-76%)...
-[13:16:29] INFO     Preparing tailored application packet in:                   
-                    data/output/oneimaging_cloud_systems_administrator          
-[13:16:30] INFO     Resume successfully passed all verification checks against  
-                    master profile.                                             
-           INFO     Tailored resume generated for OneImaging - Cloud Systems    
-                    Administrator (ATS Score: 100%, 2 matched skills).          
-           INFO     Saved PDF resume to                                         
-                    data/output/oneimaging_cloud_systems_administrator/RuchithMa
-                    cha_CloudSystemsAdministrator_Oneimaging.pdf                
-           INFO     Saved PDF resume to                                         
-                    data/output/oneimaging_cloud_systems_administrator/tailored_
-                    resume.pdf                                                  
-           INFO     Saved DOCX resume to                                        
-                    data/output/oneimaging_cloud_systems_administrator/RuchithMa
-                    cha_CloudSystemsAdministrator_Oneimaging.docx               
-           INFO     Saved DOCX resume to                                        
-                    data/output/oneimaging_cloud_systems_administrator/tailored_
-                    resume.docx                                                 
-           INFO     Cover letter PDF saved to:                                  
-                    data/output/oneimaging_cloud_systems_administrator/cover_let
-                    ter.pdf                                                     
-           INFO     Cover letter DOCX saved to:                                 
-                    data/output/oneimaging_cloud_systems_administrator/cover_let
-                    ter.docx                                                    
-           INFO     Cover letter TXT saved to:                                  
-                    data/output/oneimaging_cloud_systems_administrator/cover_let
-                    ter.txt                                                     
-           INFO     Updated status for job 53b91cfa6f13da9b to 'tailored' with  
-                    ATS score 100%.                                             
-  Tailored ATS resume (>85%) and cover letter generated for OneImaging.
-  Executing automated browser application on OneImaging's official portal...
-  [adapter] Using 'generic' adapter for OneImaging (https://weworkremotely.com/remote-jobs/oneimaging-cloud-syst...)
-  filled 0 fields, 0 unknown required
-  [manual] OneImaging: No application form fields detected on listing page (manual apply or external link required)
-  [NEEDS MANUAL] OneImaging requires manual candidate action (login wall / 
-CAPTCHA). Direct portal link: 
-https://weworkremotely.com/remote-jobs/oneimaging-cloud-systems-administrator
-
 Additional qualified positions available for manual review:
   #1 micro1 - ML Engineer (ID: 1af903d9)
   #2 HFT Architecture - Junior Machine Learning Engineer (ID: a0723191)
-  #3 Vertex Marketing Group - Distribution Engineer (ID: 789e0f17)
-  #4 UNICEF - Backend Software Engineering (ID: cfec93e9)
-  #5 Askable - Software Engineer, AI Coding Tasks (ID: cfcd9865)
+  #3 UNICEF - Backend Software Engineering (ID: cfec93e9)
+  #4 Askable - Software Engineer, AI Coding Tasks (ID: cfcd9865)
+  #5 Fluence International, Inc. - Full-Stack Developer (ID: f48b2fd3)
 
 Review your email digest or status report anytime with: python main.py status
 

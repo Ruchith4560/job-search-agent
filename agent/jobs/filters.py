@@ -139,11 +139,11 @@ def apply_hard_filters(
     exclude_unpaid = config.preferences.deal_breakers.exclude_unpaid
 
     for job in jobs:
-        # 0. Exclude blocked / requested removal portals (e.g. RemoteOK, WeWorkRemotely)
+        # 0. Exclude blocked / requested removal portals (e.g. RemoteOK, WeWorkRemotely, Remotive)
         source_lower = (job.source or "").lower()
         url_lower = (job.url or "").lower()
-        if source_lower in ("remoteok", "weworkremotely") or "remoteok.com" in url_lower or "weworkremotely.com" in url_lower:
-            rejected.append((job, f"Excluded portal ({job.source or 'WeWorkRemotely'})"))
+        if source_lower in ("remoteok", "weworkremotely", "remotive") or any(d in url_lower for d in ("remoteok.com", "weworkremotely.com", "remotive.com")):
+            rejected.append((job, f"Excluded portal ({job.source or 'Remotive'})"))
             continue
 
         # 1. Anti-scam check

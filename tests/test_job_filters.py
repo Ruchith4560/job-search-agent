@@ -22,7 +22,7 @@ def test_apply_hard_filters() -> None:
         title="Backend Software Engineer",
         company="Good Corp",
         url="https://good.com/jobs/1",
-        source="remotive",
+        source="greenhouse",
         location="Remote",
         is_remote=True,
     )
@@ -30,7 +30,7 @@ def test_apply_hard_filters() -> None:
         title="Software Engineer",
         company="BadCompany Inc",
         url="https://bad.com/jobs/1",
-        source="remotive",
+        source="greenhouse",
         is_remote=True,
     )
     j_excluded_title = Job.create(
@@ -62,3 +62,32 @@ def test_apply_hard_filters() -> None:
     assert len(accepted) == 1
     assert accepted[0].title == "Backend Software Engineer"
     assert len(rejected) == 4
+
+
+def test_apply_hard_filters_excludes_blocked_portals() -> None:
+    config = AppConfig()
+    j_remotive = Job.create(
+        title="Software Engineer Intern",
+        company="Tech Inc",
+        url="https://remotive.com/jobs/123",
+        source="remotive",
+        is_remote=True,
+    )
+    j_wwr = Job.create(
+        title="Software Engineer Intern",
+        company="Tech Inc",
+        url="https://weworkremotely.com/jobs/456",
+        source="weworkremotely",
+        is_remote=True,
+    )
+    j_remoteok = Job.create(
+        title="Software Engineer Intern",
+        company="Tech Inc",
+        url="https://remoteok.com/remote-jobs/789",
+        source="remoteok",
+        is_remote=True,
+    )
+    accepted, rejected = apply_hard_filters([j_remotive, j_wwr, j_remoteok], config)
+    assert len(accepted) == 0
+    assert len(rejected) == 3
+    assert all("Excluded portal" in r[1] for r in rejected)

@@ -137,7 +137,6 @@ class JobDiscoveryConfig(BaseModel):
             "indian_portals",
             "enterprise_careers",
             "smartrecruiters",
-            "remotive",
             "arbeitnow",
             "jobicy",
             "himalayas",

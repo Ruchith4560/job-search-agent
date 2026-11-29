@@ -543,7 +543,8 @@ def match(
     database = JobDatabase(db_path=target_db)
     all_jobs = [
         j for j in database.get_jobs()
-        if (j.source or "").lower() != "remoteok" and "remoteok.com" not in (j.url or "").lower()
+        if (j.source or "").lower() not in ("remoteok", "weworkremotely", "remotive")
+        and not any(d in (j.url or "").lower() for d in ("remoteok.com", "weworkremotely.com", "remotive.com"))
     ]
     if not all_jobs:
         console.print(
@@ -981,9 +982,9 @@ def email_digest_command(
     def _is_allowed_job(j) -> bool:
         src = (j.source or "").lower()
         u = (j.url or "").lower()
-        if src in ("remoteok", "weworkremotely"):
+        if src in ("remoteok", "weworkremotely", "remotive"):
             return False
-        if any(d in u for d in ("remoteok.com", "weworkremotely.com")):
+        if any(d in u for d in ("remoteok.com", "weworkremotely.com", "remotive.com")):
             return False
         return True
 

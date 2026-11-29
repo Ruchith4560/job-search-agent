@@ -139,11 +139,12 @@ def apply_hard_filters(
     exclude_unpaid = config.preferences.deal_breakers.exclude_unpaid
 
     for job in jobs:
-        # 0. Exclude fee-charging / paywalled portals (e.g. RemoteOK $30/yr paywall)
-        if getattr(config.preferences.deal_breakers, "exclude_fee_charging", True):
-            if (job.source or "").lower() == "remoteok" or "remoteok.com" in (job.url or "").lower():
-                rejected.append((job, "Excluded fee-charging portal (RemoteOK requires paid subscription)"))
-                continue
+        # 0. Exclude blocked / requested removal portals (e.g. RemoteOK, WeWorkRemotely)
+        source_lower = (job.source or "").lower()
+        url_lower = (job.url or "").lower()
+        if source_lower in ("remoteok", "weworkremotely") or "remoteok.com" in url_lower or "weworkremotely.com" in url_lower:
+            rejected.append((job, f"Excluded portal ({job.source or 'WeWorkRemotely'})"))
+            continue
 
         # 1. Anti-scam check
         scam_reason = check_for_scam(job)

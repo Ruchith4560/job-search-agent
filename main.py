@@ -977,16 +977,23 @@ def email_digest_command(
         except Exception:
             pass
 
+    # Helper to check excluded portals
+    def _is_allowed_job(j) -> bool:
+        src = (j.source or "").lower()
+        u = (j.url or "").lower()
+        if src in ("remoteok", "weworkremotely"):
+            return False
+        if any(d in u for d in ("remoteok.com", "weworkremotely.com")):
+            return False
+        return True
+
     # 2. Query Qualified Jobs
     qualified_jobs = database.get_jobs(
         min_match_score=threshold,
         unemailed_only=unemailed_only,
         limit=limit * 2 if limit else None,
     )
-    qualified_jobs = [
-        j for j in qualified_jobs
-        if (j.source or "").lower() != "remoteok" and "remoteok.com" not in (j.url or "").lower()
-    ]
+    qualified_jobs = [j for j in qualified_jobs if _is_allowed_job(j)]
     if limit and len(qualified_jobs) > limit:
         qualified_jobs = qualified_jobs[:limit]
 
@@ -996,25 +1003,25 @@ def email_digest_command(
         qualified_jobs = [
             j for j in shortlisted
             if ((j.match_score or 0) >= threshold or j.match_score is None)
-            and (j.source or "").lower() != "remoteok"
-            and "remoteok.com" not in (j.url or "").lower()
+            and _is_allowed_job(j)
+            and (not unemailed_only or j.emailed_at is None)
         ]
         if limit and len(qualified_jobs) > limit:
             qualified_jobs = qualified_jobs[:limit]
 
-    if not qualified_jobs:
-        # Fallback to top active qualified jobs so daily digest is never empty
+    # Only fall back to previously emailed jobs if explicitly requested (--all or unemailed_only=False)
+    if not qualified_jobs and not unemailed_only:
         all_qualified = database.get_jobs(min_match_score=threshold, limit=limit * 2 if limit else None)
-        all_qualified = [
-            j for j in all_qualified
-            if (j.source or "").lower() != "remoteok" and "remoteok.com" not in (j.url or "").lower()
-        ]
+        all_qualified = [j for j in all_qualified if _is_allowed_job(j)]
         qualified_jobs = [j for j in all_qualified if j.status not in ("rejected", "applied")] or all_qualified
         if limit and len(qualified_jobs) > limit:
             qualified_jobs = qualified_jobs[:limit]
 
     if not qualified_jobs:
-        console.print(f"[yellow]No qualified jobs found matching threshold {threshold}+. Run 'python main.py fetch-jobs' and 'python main.py match'.[/yellow]")
+        if unemailed_only:
+            console.print(f"[yellow]All qualified jobs matching threshold {threshold}+ have already been emailed. No duplicate jobs will be sent. Run 'python main.py fetch-jobs' to find new opportunities.[/yellow]")
+        else:
+            console.print(f"[yellow]No qualified jobs found matching threshold {threshold}+. Run 'python main.py fetch-jobs' and 'python main.py match'.[/yellow]")
         return
 
     console.print(f"[bold green]Preparing HTML email digest for {len(qualified_jobs)} qualified jobs (Threshold: {threshold}+)...[/bold green]")
@@ -1743,7 +1750,7 @@ def run_daily_pipeline(
     # Step 3: Daily HTML Email Digest with Attached Tailored Resumes
     console.print("\n[bold green]Step 3/5: Generating daily HTML email digest and attaching tailored resumes...[/bold green]")
     try:
-        email_digest_command(dry_run=dry_run_email, threshold=threshold, limit=10, profile=profile, db=db, unemailed_only=False)
+        email_digest_command(dry_run=dry_run_email, threshold=threshold, limit=10, profile=profile, db=db, unemailed_only=True)
     except Exception as e:
         console.print(f"[yellow]Notice during email digest dispatch: {e}.[/yellow]")
 

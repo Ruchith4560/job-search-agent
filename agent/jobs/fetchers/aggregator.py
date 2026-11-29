@@ -39,7 +39,6 @@ class JobAggregator:
             "arbeitnow": ArbeitnowFetcher(),
             "jobicy": JobicyFetcher(),
             "himalayas": HimalayasFetcher(),
-            "weworkremotely": WeWorkRemotelyFetcher(),
             "python_org": PythonOrgFetcher(),
             "linkedin": LinkedInFetcher(),
             "internshala": InternshalaFetcher(),

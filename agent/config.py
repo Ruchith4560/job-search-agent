@@ -141,7 +141,6 @@ class JobDiscoveryConfig(BaseModel):
             "arbeitnow",
             "jobicy",
             "himalayas",
-            "weworkremotely",
             "python_org",
             "greenhouse",
             "lever",

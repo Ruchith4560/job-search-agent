@@ -179,13 +179,10 @@ class JobDiscoveryConfig(BaseModel):
     )
     smartrecruiters_companies: List[str] = Field(
         default_factory=lambda: [
-            "visa",
-            "bosch",
-            "square",
-            "ubisoft",
-            "epicgames",
-            "ikea",
-            "publicissapient",
+            "BoschGroup",
+            "Experian",
+            "Devoteam",
+            "ServiceNow",
         ]
     )
     max_jobs_per_source: int = 50

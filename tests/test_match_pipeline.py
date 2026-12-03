@@ -74,3 +74,50 @@ def test_match_pipeline_end_to_end(tmp_path: Path) -> None:
     db_low = db.get_job_by_id(j_low.id)
     assert db_low is not None
     assert db_low.status == "found"
+
+
+def test_match_pipeline_preserves_terminal_and_progressed_statuses(tmp_path: Path) -> None:
+    db_file = tmp_path / "match_preserve.db"
+    cache_file = tmp_path / "match_cache_preserve.json"
+    db = JobDatabase(str(db_file))
+
+    profile = MasterProfile(
+        personal_info=PersonalInfo(name="Ruchith Macha"),
+        skills=[
+            SkillItem(name="Python", category="Languages", source="github"),
+            SkillItem(name="FastAPI", category="Frameworks & Libraries", source="github"),
+            SkillItem(name="Docker", category="Databases & Cloud", source="github"),
+        ],
+        projects=[ProjectItem(name="Smart Healthcare", stack=["Python", "FastAPI"], source="github")],
+    )
+
+    j_manual = Job.create(
+        title="FastAPI Python Engineer",
+        company="UNICEF",
+        url="https://www.python.org/jobs/8195/",
+        source="python_org",
+        tags=["Python", "FastAPI", "Docker"],
+        description="Python FastAPI Docker backend.",
+    )
+    j_manual.status = "needs_manual"
+
+    j_fresh = Job.create(
+        title="Backend Python Intern",
+        company="IndiaTech",
+        url="https://in.linkedin.com/jobs/view/999",
+        source="linkedin",
+        location="Hyderabad, India",
+        tags=["Python", "FastAPI", "Docker"],
+        description="Python FastAPI Docker backend intern.",
+    )
+
+    db.upsert_jobs([j_manual, j_fresh])
+
+    pipeline = MatchPipeline(config=AppConfig())
+    pipeline.scorer.cache_path = cache_file
+    matches = pipeline.match_jobs(profile=profile, jobs=[j_manual, j_fresh], top_n=10, threshold=60, use_llm=False, db=db)
+
+    assert len(matches) == 1
+    assert matches[0].job_id == j_fresh.id
+    assert db.get_job_by_id(j_manual.id).status == "needs_manual"
+    assert db.get_job_by_id(j_fresh.id).status == "shortlisted"

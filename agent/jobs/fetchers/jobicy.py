@@ -27,12 +27,8 @@ class JobicyFetcher(BaseJobFetcher):
             List of normalized Job instances.
         """
         logger.info("[jobicy] Fetching jobs from Jobicy API...")
-        params = {"count": limit or 50, "industry": "tech"}
+        params = {"count": limit or 50}
         data = self._get_json(self.API_URL, params=params)
-
-        if not data or not isinstance(data, dict):
-            # Fallback without industry parameter if empty
-            data = self._get_json(self.API_URL, params={"count": limit or 50})
 
         if not data or not isinstance(data, dict):
             logger.warning("[jobicy] Empty response from Jobicy API.")

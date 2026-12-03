@@ -104,13 +104,10 @@ jobs:
     - "atlassian"
     - "affirm"
   smartrecruiters_companies:
-    - "visa"
-    - "bosch"
-    - "square"
-    - "ubisoft"
-    - "epicgames"
-    - "ikea"
-    - "publicissapient"
+    - "BoschGroup"
+    - "Experian"
+    - "Devoteam"
+    - "ServiceNow"
   max_jobs_per_source: 40
   allow_remote: true
   exclude_keywords:

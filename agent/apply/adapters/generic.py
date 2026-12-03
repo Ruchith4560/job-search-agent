@@ -151,47 +151,12 @@ class GenericAdapter(BasePortalAdapter):
         unknown: List[Dict[str, Any]] = []
 
         try:
-            fields = page.evaluate(EXTRACT_JS)
+            self.fill_remaining_fields(page, job, profile, answers, filled, unknown)
         except Exception as e:
-            return FormFillResult(unknown=[], filled=[], status="ERROR", error=str(e))
+            return FormFillResult(unknown=unknown, filled=filled, status="ERROR", error=str(e))
 
-        for f in fields:
-            label = f["label"]
-            kind = f["kind"]
-
-            # File upload
-            if kind == "file":
-                is_cover = bool(re.search(r"cover", label, re.I))
-                if is_cover:
-                    path = job.get("cover")
-                    if path and Path(path).exists():
-                        try:
-                            page.locator(f'[data-aa="{f["aa"]}"]').set_input_files(str(Path(path).resolve()))
-                            filled.append(label)
-                        except Exception:
-                            pass
-                else:
-                    resume_path = job.get("resume")
-                    if resume_path and Path(resume_path).exists():
-                        try:
-                            page.locator(f'[data-aa="{f["aa"]}"]').set_input_files(str(Path(resume_path).resolve()))
-                            filled.append(label)
-                        except Exception:
-                            pass
-                    elif f["required"]:
-                        unknown.append({"label": label, "options": []})
-                continue
-
-            # Text / Select resolution
-            val = self._resolve_value(f, profile, answers)
-            if val is not None:
-                ok = self._fill_field(page, f, val)
-                if ok:
-                    filled.append(label)
-            elif f["required"]:
-                unknown.append(f)
-
-        return FormFillResult(unknown=unknown, filled=filled, status="READY")
+        status = "WAITING_ANSWER" if unknown else "READY"
+        return FormFillResult(unknown=unknown, filled=filled, status=status)
 
     def _resolve_value(self, f: Dict[str, Any], profile: Dict[str, Any], answers: Dict[str, Any]) -> Optional[str]:
         lbl = f["label"].strip().lower()

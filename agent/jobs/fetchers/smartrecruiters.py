@@ -12,14 +12,10 @@ class SmartRecruitersFetcher(BaseJobFetcher):
     """Fetches job postings from top tech companies utilizing SmartRecruiters ATS."""
 
     DEFAULT_COMPANIES = [
-        "visa",
-        "bosch",
-        "square",
-        "ubisoft",
-        "epicgames",
-        "accenture",
-        "ikea",
-        "publicissapient",
+        "BoschGroup",
+        "Experian",
+        "Devoteam",
+        "ServiceNow",
     ]
 
     API_BASE = "https://api.smartrecruiters.com/v1/companies/{company}/postings"
@@ -44,7 +40,8 @@ class SmartRecruitersFetcher(BaseJobFetcher):
             if limit and len(jobs) >= limit:
                 break
 
-            url = self.API_BASE.format(company=comp.strip().lower())
+            comp_slug = comp.strip()
+            url = self.API_BASE.format(company=comp_slug)
             data = self._get_json(url, params={"limit": 20})
 
             if not data or not isinstance(data, dict):

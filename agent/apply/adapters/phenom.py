@@ -79,10 +79,10 @@ class PhenomAdapter(BasePortalAdapter):
             self._remove_overlays(page)
 
             # Step 1: Upload resume
-            resume_path = job.get("resume")
+            resume_path = self._resolve_resume(job)
             file_inp = page.locator("input[type=file]")
-            if file_inp.count() and resume_path and Path(resume_path).exists():
-                file_inp.first.set_input_files(str(Path(resume_path).resolve()))
+            if file_inp.count() and resume_path and resume_path.exists():
+                file_inp.first.set_input_files(str(resume_path.resolve()))
                 filled.append("Resume Upload")
                 page.wait_for_timeout(7000)
             self._remove_overlays(page)

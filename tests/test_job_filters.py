@@ -91,3 +91,71 @@ def test_apply_hard_filters_excludes_blocked_portals() -> None:
     assert len(accepted) == 0
     assert len(rejected) == 3
     assert all("Excluded portal" in r[1] for r in rejected)
+
+
+def test_apply_hard_filters_rejects_foreign_locked_and_non_tech() -> None:
+    config = AppConfig()
+    j_mexico = Job.create(
+        title="Full Stack Developer (Frontend-Focused) - Mexico",
+        company="Brafton",
+        url="https://jobicy.com/jobs/155665",
+        source="jobicy",
+        location="Mexico",
+        is_remote=True,
+    )
+    j_usa = Job.create(
+        title="ERP Test Engineer",
+        company="Bering Straits Native Corp",
+        url="https://himalayas.app/jobs/1",
+        source="himalayas",
+        location="United States",
+        is_remote=True,
+    )
+    j_marketing = Job.create(
+        title="Marketing Intern, Europe",
+        company="Meshy",
+        url="https://jobicy.com/jobs/2",
+        source="jobicy",
+        location="Europe",
+        is_remote=True,
+    )
+    j_hr = Job.create(
+        title="HR Internship",
+        company="Varthana",
+        url="https://unstop.com/internships/1",
+        source="unstop",
+        location="India / Hybrid / Remote",
+        is_remote=True,
+    )
+    j_sales = Job.create(
+        title="Embedded Devices Software Solution Sales",
+        company="Canonical",
+        url="https://job-boards.greenhouse.io/canonical/jobs/5823852",
+        source="greenhouse",
+        location="Home based - Worldwide",
+        is_remote=True,
+    )
+    j_valid_india = Job.create(
+        title="Full Stack Developer Intern",
+        company="GreedyGame",
+        url="https://in.linkedin.com/jobs/view/1",
+        source="linkedin",
+        location="Bengaluru, Karnataka, India",
+        is_remote=False,
+    )
+    j_valid_worldwide = Job.create(
+        title="Distributed Systems Engineer",
+        company="Canonical",
+        url="https://job-boards.greenhouse.io/canonical/jobs/4581200",
+        source="greenhouse",
+        location="Home based - Worldwide",
+        is_remote=True,
+    )
+
+    accepted, rejected = apply_hard_filters(
+        [j_mexico, j_usa, j_marketing, j_hr, j_sales, j_valid_india, j_valid_worldwide],
+        config,
+    )
+    accepted_companies = {j.company for j in accepted}
+    assert accepted_companies == {"GreedyGame", "Canonical"}
+    assert len(rejected) == 5

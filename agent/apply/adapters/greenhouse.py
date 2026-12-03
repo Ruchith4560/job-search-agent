@@ -59,11 +59,11 @@ class GreenhouseAdapter(BasePortalAdapter):
 
         try:
             # 1. Resume upload
-            resume_path = job.get("resume")
-            if resume_path and Path(resume_path).exists():
+            resume_path = self._resolve_resume(job)
+            if resume_path and resume_path.exists():
                 file_input = page.locator("#resume_file, input[type=file][name*='resume'], input[type=file]")
                 if file_input.count():
-                    file_input.first.set_input_files(str(Path(resume_path).resolve()))
+                    file_input.first.set_input_files(str(resume_path.resolve()))
                     filled.append("Resume Upload")
                     page.wait_for_timeout(1500)
 
@@ -159,7 +159,11 @@ class GreenhouseAdapter(BasePortalAdapter):
                 except Exception:
                     pass
 
-            return FormFillResult(unknown=unknown, filled=filled, status="READY")
+            # 7. Fill remaining custom fields (textareas, React comboboxes, custom_answers.json) & collect unknown required
+            self.fill_remaining_fields(page, job, profile, answers, filled, unknown)
+
+            status = "WAITING_ANSWER" if unknown else "READY"
+            return FormFillResult(unknown=unknown, filled=filled, status=status)
         except Exception as e:
             return FormFillResult(unknown=unknown, filled=filled, status="ERROR", error=str(e))
 

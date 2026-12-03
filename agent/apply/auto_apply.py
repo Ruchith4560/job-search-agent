@@ -38,6 +38,11 @@ import uuid
 from datetime import datetime
 from email.message import EmailMessage
 from pathlib import Path
+from urllib.parse import unquote
+from dotenv import load_dotenv
+
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[2] / ".env", override=False)
+load_dotenv(override=False)
 
 from agent.config import load_config
 from agent.apply.adapters import (
@@ -194,6 +199,8 @@ def set_state(job_id, state, **fields):
             db_inst.update_status(job_id, "needs_manual")
         elif state == "WAITING_ANSWER":
             db_inst.update_status(job_id, "waiting_answer")
+        elif state in ("APPROVED", "READY"):
+            db_inst.update_status(job_id, "approved")
     except Exception as e:
         logger_err = str(e)
         pass
@@ -292,32 +299,38 @@ EXTRACT_JS = r"""
   let n = 0; const out = []; const groups = {};
   document.querySelectorAll('input, textarea, select').forEach(el => {
     const type = (el.type || '').toLowerCase();
-    if (['hidden','submit','button','image','reset','password'].includes(type)) return;
+    if (['hidden','submit','button','image','reset','password','search'].includes(type)) return;
+    if (el.name === 'q' || el.id === 'search') return;
     if (el.disabled) return;
     if (!['file','radio','checkbox'].includes(type) && el.tagName !== 'SELECT' && !vis(el)) return;
     const aa = 'aa' + (n++); el.setAttribute('data-aa', aa);
     const label = labelOf(el);
-    if (type === 'file') { out.push({aa, kind:'file', label, required:isReq(el,label), options:[]}); return; }
+    if (type === 'file') {
+      const hasFile = !!(el.files && el.files.length > 0);
+      out.push({aa, kind:'file', label, required:isReq(el,label), options:[], has_value:hasFile});
+      return;
+    }
     if (type === 'radio') {
       const key = el.name || aa;
       if (!groups[key]) {
         const fs = el.closest('fieldset'); const lg = fs && fs.querySelector('legend');
         const w = el.closest('[class*=question], [class*=field], .form-group');
         const ql = lg ? txt(lg) : (w && w.querySelector('label, legend, .label') ? txt(w.querySelector('label, legend, .label')) : label);
-        groups[key] = {aa:key, kind:'radio', label:ql, required:isReq(el, ql) || el.required, options:[]};
+        groups[key] = {aa:key, kind:'radio', label:ql, required:isReq(el, ql) || el.required, options:[], has_value:false};
         out.push(groups[key]);
       }
+      if (el.checked) groups[key].has_value = true;
       groups[key].options.push({aa, label: label || el.value});
       return;
     }
-    if (type === 'checkbox') { out.push({aa, kind:'checkbox', label, required:isReq(el,label), options:[]}); return; }
+    if (type === 'checkbox') { out.push({aa, kind:'checkbox', label, required:isReq(el,label), options:[], has_value:!!el.checked}); return; }
     if (el.tagName === 'SELECT') {
-      out.push({aa, kind:'select', label, required:isReq(el,label),
+      out.push({aa, kind:'select', label, required:isReq(el,label), has_value:!!(el.value && el.value.trim() !== ''),
         options:[...el.options].filter(o => o.value !== '' ).map(o => ({label: txt(o)}))});
       return;
     }
     const combo = el.getAttribute('role') === 'combobox' || !!el.getAttribute('aria-autocomplete');
-    out.push({aa, kind:'text', label, required:isReq(el,label), options:[], combo, type});
+    out.push({aa, kind:'text', label, required:isReq(el,label), options:[], combo, type, has_value:!!(el.value && el.value.trim() !== '')});
   });
   return out;
 }
@@ -860,7 +873,10 @@ def check_replies() -> int:
         M = imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=10)
         M.login(USER, APP_PASSWORD)
         M.select("INBOX")
-        _, ids = M.search(None, '(UNSEEN SUBJECT "JOB-")')
+        _, ids = M.search(None, f'(UNSEEN FROM "{USER}" SUBJECT "JOB-")')
+        if not ids or not ids[0]:
+            M.logout()
+            return 0
         for i in ids[0].split():
             _, data = M.fetch(i, "(BODY.PEEK[])")
             msg = email.message_from_bytes(data[0][1])
@@ -907,7 +923,7 @@ def check_digest_approval_replies() -> list[str]:
         M.login(USER, APP_PASSWORD)
         M.select("INBOX")
 
-        status, ids = M.search(None, "(UNSEEN)")
+        status, ids = M.search(None, f'(UNSEEN FROM "{USER}")')
         if status != "OK" or not ids or not ids[0]:
             M.logout()
             return []
@@ -1063,7 +1079,8 @@ def process(job: dict, submit: bool, headless: bool = True) -> str:
                     except Exception:
                         mailto = None
                     if mailto:
-                        last_err = f"Email application required: send resume to {mailto}"
+                        decoded_email = unquote(mailto.split("?")[0]).strip()
+                        last_err = f"Email application required: send resume to {decoded_email}"
                     else:
                         last_err = "No application form fields detected on listing page (manual apply or external link required)"
                     print(f"  [manual] {job['company']}: {last_err}")

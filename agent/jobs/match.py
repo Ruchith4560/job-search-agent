@@ -54,9 +54,22 @@ class MatchPipeline:
             logger.warning("No jobs provided for matching.")
             return []
 
-        active_jobs = [j for j in jobs if j.status != "rejected"]
+        skip_statuses = {
+            "rejected",
+            "applied",
+            "needs_manual",
+            "approved",
+            "waiting_answer",
+            "tailored",
+            "emailed",
+        }
+        active_jobs = [
+            j for j in jobs
+            if (j.status or "found").lower() not in skip_statuses
+            and getattr(j, "emailed_at", None) is None
+        ]
         if not active_jobs:
-            logger.warning("No active non-rejected jobs available for matching.")
+            logger.warning("No new/unprocessed jobs available for matching.")
             return []
 
         # 1. Cheap vector similarity filter
@@ -81,6 +94,7 @@ class MatchPipeline:
 
         # 5. Update SQLite database with scores and status for qualified jobs
         if db:
+            status_by_id = {j.id: (j.status or "found").lower() for j in active_jobs}
             for s in scored:
                 db.update_scores(
                     job_id=s.job_id,
@@ -89,7 +103,9 @@ class MatchPipeline:
                     is_top_pick=s.is_top_pick,
                 )
             for q in qualified:
-                db.update_status(q.job_id, "shortlisted")
+                # Only promote fresh ('found' or 'shortlisted') jobs; never overwrite progressed/terminal statuses
+                if status_by_id.get(q.job_id, "found") in ("found", "shortlisted"):
+                    db.update_status(q.job_id, "shortlisted")
 
             logger.info("Updated %d qualified jobs to 'shortlisted' status in database.", len(qualified))
 

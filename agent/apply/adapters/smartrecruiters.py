@@ -56,11 +56,11 @@ class SmartRecruitersAdapter(BasePortalAdapter):
 
         try:
             # 1. Resume upload
-            resume_path = job.get("resume")
-            if resume_path and Path(resume_path).exists():
+            resume_path = self._resolve_resume(job)
+            if resume_path and resume_path.exists():
                 file_input = page.locator("input[type=file]")
                 if file_input.count():
-                    file_input.first.set_input_files(str(Path(resume_path).resolve()))
+                    file_input.first.set_input_files(str(resume_path.resolve()))
                     filled.append("Resume Upload")
                     page.wait_for_timeout(2500)
 
@@ -100,12 +100,15 @@ class SmartRecruitersAdapter(BasePortalAdapter):
                     pass
 
             # 5. Multi-step progression (if 'Next' button exists)
+            self.fill_remaining_fields(page, job, profile, answers, filled, unknown)
             next_btn = page.locator("button[data-test='footer-next-button'], button:has-text('Next')")
             if next_btn.count() and next_btn.is_visible():
                 next_btn.first.click()
                 page.wait_for_timeout(2000)
+                self.fill_remaining_fields(page, job, profile, answers, filled, unknown)
 
-            return FormFillResult(unknown=unknown, filled=filled, status="READY")
+            status = "WAITING_ANSWER" if unknown else "READY"
+            return FormFillResult(unknown=unknown, filled=filled, status=status)
         except Exception as e:
             return FormFillResult(unknown=unknown, filled=filled, status="ERROR", error=str(e))
 

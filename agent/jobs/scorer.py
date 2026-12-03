@@ -88,14 +88,33 @@ class JobScorer:
             if tech in job_tokens and tech not in verified_lower:
                 missing.append(tech.upper() if tech in ("aws", "gcp") else tech.title())
 
-        # Base skill coverage calculation
-        coverage_ratio = min(len(matched) / max(len(matched) + len(missing), 1), 1.0)
-        score = int(coverage_ratio * 65.0 + min(similarity * 300.0, 15.0))
+        # Base skill coverage calculation (balances matched count & JD coverage without over-penalizing short search snippets)
+        coverage_ratio = min(len(matched) / max(len(matched) + len(missing), 3), 1.0)
+        if len(matched) >= 2:
+            skill_pts = min(len(matched) * 14, 52) + int(coverage_ratio * 15.0)
+        elif len(matched) == 1:
+            skill_pts = 30 + int(coverage_ratio * 10.0)
+        else:
+            skill_pts = 15
+
+        score = skill_pts + int(min(similarity * 200.0, 12.0))
 
         # Role Bonus: prioritize internships & entry-level student roles
-        is_intern = job.job_type == "internship" or any(k in job.title.lower() for k in ("intern", "trainee", "associate", "graduate", "sde"))
+        t_lower = job.title.lower()
+        is_intern = job.job_type == "internship" or any(
+            k in t_lower for k in ("intern", "trainee", "associate", "graduate", "sde", "fresher", "apprentice", "junior")
+        )
         if is_intern:
-            score += 10
+            score += 12
+
+        # Direct title alignment with candidate's engineering stack (helps short-description LinkedIn/Internshala cards)
+        if any(k in t_lower for k in ("software", "full stack", "fullstack", "backend", "frontend", "python", "java", "sde", "developer", "ml ", "ai ")):
+            score += 8
+
+        # Location alignment: reward India / Global Remote, penalize foreign country-locked roles
+        loc_and_title = f"{job.location or ''} {job.title or ''}".lower()
+        if any(k in loc_and_title for k in ("india", "hyderabad", "bengaluru", "bangalore", "pune", "chennai", "remote india")):
+            score += 8
 
         # Core Stack Bonus: Java, Python, React, Spring Boot, FastAPI, SQL, Docker
         core_matches = sum(
@@ -108,12 +127,29 @@ class JobScorer:
         c_clean = re.sub(r"[^a-z0-9]", "", job.company.lower())
         is_top_brand = any(top in c_clean for top in TOP_COMPANIES)
         if is_top_brand:
-            score += 5
+            score += 6
 
-        # Seniority penalty: B.Tech student cannot qualify for senior/manager/lead roles
+        # Disqualification / Penalty checks
+        is_short_snippet = len((job.description or "").strip()) < 250
+        is_india_target = any(k in loc_and_title for k in ("india", "hyderabad", "bengaluru", "bangalore", "pune", "chennai", "remote india"))
+        is_strong_title = any(k in t_lower for k in ("software", "full stack", "fullstack", "backend", "frontend", "python", "java", "sde", "data science", "machine learning"))
+        if is_short_snippet and is_intern and is_india_target and is_strong_title:
+            # Verified Indian student search snippet without full JD text: evaluate fairly by title/location/brand fit
+            score = max(score, 72 + (6 if is_top_brand else 0) + min(core_matches * 2, 6))
+        elif len(matched) == 0:
+            score = min(score, 45)
+
+        # Seniority & non-engineering penalty
         senior_keywords = ["senior", "lead", "manager", "principal", "director", "vp", "head of", "staff", "architect"]
-        t_lower = job.title.lower()
-        if any(re.search(r"\b" + re.escape(w) + r"\b", t_lower) for w in senior_keywords):
+        non_tech_keywords = ["sales", "solution sales", "content designer", "marketing", "animator", "hr", "human resources", "expert", "rater", "alliances"]
+        if any(re.search(r"\b" + re.escape(w) + r"\b", t_lower) for w in senior_keywords + non_tech_keywords):
+            score = min(score, 35)
+
+        # Foreign country-locked location penalty (defense in depth)
+        from agent.jobs.filters import FOREIGN_LOCATION_PATTERNS
+        has_india_global = any(k in loc_and_title for k in ("india", "hyderabad", "bengaluru", "bangalore", "pune", "chennai", "worldwide", "anywhere", "global"))
+        has_foreign = any(re.search(pat, loc_and_title, re.I) for pat in FOREIGN_LOCATION_PATTERNS) or bool(re.search(r"\bus\b", (job.location or "").lower(), re.I))
+        if has_foreign and not has_india_global:
             score = min(score, 35)
 
         # Cap score between 0 and 100
@@ -248,7 +284,7 @@ Respond strictly in valid JSON adhering to this schema:
         use_llm: bool = False,
     ) -> MatchScore:
         """Score candidate fit against target opening with persistent caching."""
-        cache_key = f"{job.id}:{profile.version}:{use_llm}"
+        cache_key = f"{job.id}:{profile.version}:{use_llm}:v3"
 
         if cache_key in self.cache:
             data = self.cache[cache_key]

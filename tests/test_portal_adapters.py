@@ -85,3 +85,35 @@ def test_get_adapter_dispatch():
     # Fallback Generic
     generic_adapter = get_adapter(page, "https://some-company.com/job/apply")
     assert isinstance(generic_adapter, GenericAdapter)
+
+
+def test_adapter_fill_remaining_fields_collects_unknown_and_uses_answers():
+    adapter = GreenhouseAdapter()
+    page = MagicMock()
+    page.evaluate.return_value = [
+        {
+            "aa": "aa0",
+            "kind": "text",
+            "label": "In which country do you currently work?*",
+            "required": True,
+            "options": [],
+            "has_value": False,
+        },
+        {
+            "aa": "aa1",
+            "kind": "text",
+            "label": "Tell us your favorite distributed systems paper*",
+            "required": True,
+            "options": [],
+            "has_value": False,
+        },
+    ]
+    filled = []
+    unknown = []
+    profile = {"country": "India"}
+    answers = {"in which country do you currently work": "India"}
+    adapter.fill_remaining_fields(page, {"company": "Canonical", "role": "Engineer"}, profile, answers, filled, unknown)
+
+    assert "In which country do you currently work?*" in filled
+    assert len(unknown) == 1
+    assert unknown[0]["label"] == "Tell us your favorite distributed systems paper*"

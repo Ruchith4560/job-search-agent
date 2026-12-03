@@ -3,6 +3,7 @@
 import json
 import logging
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Optional
@@ -539,16 +540,27 @@ def match(
         console.print(f"[bold red]Error reading master profile:[/bold red] {e}")
         raise typer.Exit(code=1)
 
-    # 2. Load Jobs from Database
+    # 2. Load Jobs from Database (exclude blocked portals & already-progressed/emailed jobs)
     database = JobDatabase(db_path=target_db)
+    skip_match_statuses = {
+        "rejected",
+        "applied",
+        "needs_manual",
+        "approved",
+        "waiting_answer",
+        "tailored",
+        "emailed",
+    }
     all_jobs = [
         j for j in database.get_jobs()
         if (j.source or "").lower() not in ("remoteok", "weworkremotely", "remotive")
         and not any(d in (j.url or "").lower() for d in ("remoteok.com", "weworkremotely.com", "remotive.com"))
+        and (j.status or "found").lower() not in skip_match_statuses
+        and getattr(j, "emailed_at", None) is None
     ]
     if not all_jobs:
         console.print(
-            f"[yellow]No jobs currently found in database '{target_db}'. Skipping matching step.[/yellow]"
+            f"[yellow]No new unprocessed jobs found in database '{target_db}'. Skipping matching step.[/yellow]"
         )
         return
 
@@ -978,7 +990,8 @@ def email_digest_command(
         except Exception:
             pass
 
-    # Helper to check excluded portals
+    # Helper to check excluded portals & hard eligibility guardrails
+    from agent.jobs.filters import is_location_acceptable, is_title_relevant
     def _is_allowed_job(j) -> bool:
         src = (j.source or "").lower()
         u = (j.url or "").lower()
@@ -986,15 +999,31 @@ def email_digest_command(
             return False
         if any(d in u for d in ("remoteok.com", "weworkremotely.com", "remotive.com")):
             return False
+        if (j.status or "").lower() in ("rejected", "applied", "needs_manual"):
+            return False
+        if not is_title_relevant(j.title, config.preferences.target_roles):
+            return False
+        if not is_location_acceptable(j, config.preferences.locations, config.jobs.allow_remote):
+            return False
         return True
 
     # 2. Query Qualified Jobs
     qualified_jobs = database.get_jobs(
         min_match_score=threshold,
         unemailed_only=unemailed_only,
-        limit=limit * 2 if limit else None,
+        limit=limit * 5 if limit else None,
     )
     qualified_jobs = [j for j in qualified_jobs if _is_allowed_job(j)]
+
+    # Deduplicate near-identical (company, title) reposts within the same digest
+    seen_ct = set()
+    deduped_qualified = []
+    for j in qualified_jobs:
+        key = (re.sub(r"\s+", " ", (j.company or "").lower()).strip(), re.sub(r"\s+", " ", (j.title or "").lower()).strip())
+        if key not in seen_ct:
+            seen_ct.add(key)
+            deduped_qualified.append(j)
+    qualified_jobs = deduped_qualified
     if limit and len(qualified_jobs) > limit:
         qualified_jobs = qualified_jobs[:limit]
 
@@ -1028,16 +1057,16 @@ def email_digest_command(
     console.print(f"[bold green]Preparing HTML email digest for {len(qualified_jobs)} qualified jobs (Threshold: {threshold}+)...[/bold green]")
 
     # 3. Ensure each job has a tailored resume and ATS score
+    from agent.apply.pipeline import sanitize_slug, build_resume_filename
     pipeline = ApplicationTailorPipeline()
     digest_items: List[JobDigestItem] = []
     latest_digest_records = []
 
     for rank, job in enumerate(qualified_jobs, 1):
-        # Check if already tailored
-        comp_slug = job.company.lower().replace(" ", "_")[:20]
-        role_slug = job.title.lower().replace(" ", "_")[:20]
-        clean_name = candidate_name.replace(" ", "")
-        std_pdf_name = f"{clean_name}_{job.title.replace(' ', '')}_{job.company.replace(' ', '')}.pdf"
+        # Check if already tailored using the exact same slug convention as ApplicationTailorPipeline
+        comp_slug = sanitize_slug(job.company) or "company"
+        role_slug = sanitize_slug(job.title) or "role"
+        std_pdf_name = build_resume_filename(candidate_name, job.title, job.company, ext="pdf")
 
         target_dir = Path("data/output") / f"{comp_slug}_{role_slug}"
         named_pdf = target_dir / std_pdf_name
@@ -1047,12 +1076,15 @@ def email_digest_command(
         ats_score = job.ats_score or 85.0
         missing_kw = []
         learn_kw = []
+        resolved_pdf = None
 
         if not (named_pdf.exists() or fallback_pdf.exists()) and master_prof:
             console.print(f"  [dim]Auto-tailoring resume for #{rank}: {job.company} - {job.title}...[/dim]")
             try:
                 res = pipeline.process_application(profile=master_prof, job=job, db=database)
                 ats_score = res.get("ats_score", 85.0)
+                if res.get("resume_pdf_path") and Path(res["resume_pdf_path"]).exists():
+                    resolved_pdf = str(res["resume_pdf_path"])
                 if manifest_path.exists():
                     mdata = json.loads(manifest_path.read_text(encoding="utf-8"))
                     ats_score = mdata.get("ats_score", ats_score)
@@ -1069,8 +1101,9 @@ def email_digest_command(
             except Exception:
                 pass
 
-        resolved_pdf = str(named_pdf) if named_pdf.exists() else (str(fallback_pdf) if fallback_pdf.exists() else None)
-        pdf_display_name = std_pdf_name if resolved_pdf else None
+        if not resolved_pdf:
+            resolved_pdf = str(named_pdf) if named_pdf.exists() else (str(fallback_pdf) if fallback_pdf.exists() else None)
+        pdf_display_name = Path(resolved_pdf).name if resolved_pdf else None
 
         # Build 3-line why-it-fits summary
         reasons = [
@@ -1576,22 +1609,24 @@ def check_replies_command(
 ) -> None:
     """Check Gmail inbox via IMAP for replies to application questions and digest approvals."""
     from agent.notify.email_listener import EmailReplyListener
-    from agent.apply.auto_apply import check_digest_approval_replies
+    from agent.apply.auto_apply import check_replies as check_auto_apply_replies, check_digest_approval_replies
 
     console.print("\n[bold cyan]Checking Gmail inbox for replies to pending application questions and digest approvals...[/bold cyan]")
     target_db = Path(db)
     database = JobDatabase(db_path=target_db)
     listener = EmailReplyListener(db=database)
     processed = listener.check_for_replies()
+    auto_updated = check_auto_apply_replies()
 
     if processed:
         console.print(f"\n[bold green][SUCCESS] Processed candidate answers for {len(processed)} job application(s):[/bold green]")
         for item in processed:
-            console.print(f"  * [bold white]{item['company']}[/bold white] - {item['title']} -> [bold green]SUBMITTED & APPLIED[/bold green]")
+            console.print(f"  * [bold white]{item['company']}[/bold white] - {item['title']} -> [bold green]READY FOR SUBMISSION[/bold green]")
             for qid, ans in item["answers"].items():
                 console.print(f"      {qid}: [cyan]{ans}[/cyan]")
-            console.print(f"    [dim]Application confirmation email dispatched to inbox.[/dim]\n")
-    else:
+    if auto_updated:
+        console.print(f"\n[bold green][SUCCESS] Marked {auto_updated} WAITING_ANSWER application(s) READY from inbox replies![/bold green]")
+    if not processed and not auto_updated:
         console.print("[dim]No new question inquiries waiting in inbox.[/dim]\n")
 
     approved = check_digest_approval_replies()
@@ -1719,18 +1754,24 @@ def run_daily_pipeline(
     except Exception as e:
         console.print(f"  [yellow]Note during profile sync: {e}. Continuing with current profile.[/yellow]")
 
-    # Step 0.5: Ingest Email Replies to Pending Application Inquiries
-    console.print("\n[bold green]Step 0.5: Checking inbox for candidate replies to pending inquiries...[/bold green]")
+    # Step 0.5: Ingest Email Replies to Pending Application Inquiries & Digest Approvals
+    console.print("\n[bold green]Step 0.5: Checking inbox for candidate replies & digest approvals...[/bold green]")
     try:
         from agent.notify.email_listener import EmailReplyListener
+        from agent.apply.auto_apply import check_replies as check_auto_apply_replies, check_digest_approval_replies
+
         listener = EmailReplyListener(db=JobDatabase(db_path=Path(db)))
         completed = listener.check_for_replies()
+        auto_ready = check_auto_apply_replies()
+        approved_from_mail = check_digest_approval_replies()
         if completed:
-            console.print(f"  [green]Successfully processed candidate replies and completed {len(completed)} pending application(s)![/green]")
-            for c in completed:
-                console.print(f"    * Completed: [bold white]{c['company']}[/bold white] - {c['title']} (Confirmation emailed)")
-        else:
-            console.print("  [dim]No pending candidate replies found in inbox.[/dim]")
+            console.print(f"  [green]Processed {len(completed)} inquiry reply(s) via EmailReplyListener.[/green]")
+        if auto_ready:
+            console.print(f"  [green]Updated {auto_ready} WAITING_ANSWER application(s) to READY from inbox.[/green]")
+        if approved_from_mail:
+            console.print(f"  [green]Enqueued {len(approved_from_mail)} job(s) approved via email ('APPLY ...').[/green]")
+        if not completed and not auto_ready and not approved_from_mail:
+            console.print("  [dim]No new candidate replies or approval emails found in inbox.[/dim]")
     except Exception as e:
         console.print(f"  [yellow]Note during email reply check: {e}. Continuing pipeline.[/yellow]")
 
@@ -1744,7 +1785,7 @@ def run_daily_pipeline(
     # Step 2: Match and Score (deal breakers + student weighting + 70+ threshold)
     console.print(f"\n[bold green]Step 2/5: Scoring opportunities against student profile (Threshold {threshold}+)...[/bold green]")
     try:
-        match(threshold=threshold, top_n=20, use_llm=use_llm, profile_path=profile, db_path=db)
+        match(threshold=threshold, top_n=120, use_llm=use_llm, profile_path=profile, db_path=db)
     except BaseException as e:
         console.print(f"[yellow]Warning during matching: {e}.[/yellow]")
 
@@ -1789,17 +1830,52 @@ def run_daily_pipeline(
             ]
             if any(ind in url_low for ind in ats_indicators):
                 return True
-            if source_low in ("greenhouse", "lever", "enterprise_careers"):
+            if source_low in ("greenhouse", "lever", "enterprise_careers", "smartrecruiters"):
                 return True
             return False
+
+        from agent.apply.auto_apply import (
+            db as auto_apply_db,
+            enqueue as auto_apply_enqueue,
+            process as auto_apply_process,
+            run_queue as auto_apply_run_queue,
+        )
+        from agent.jobs.filters import is_location_acceptable, is_title_relevant
+
+        # 5a. Process any APPROVED / READY queue items first (e.g. from APPLY replies or answered inquiries)
+        try:
+            auto_apply_run_queue(submit=True, headless=True, limit=max_auto_apply)
+        except Exception as e:
+            console.print(f"  [yellow]Warning processing approved/ready queue: {e}[/yellow]")
+
+        # 5b. Also pick up fresh shortlisted direct-ATS opportunities not already attempted in apply_state
+        handled_ids = set()
+        try:
+            with auto_apply_db() as ac:
+                handled_ids = {
+                    r[0]
+                    for r in ac.execute(
+                        "SELECT job_id FROM apply_state WHERE state IN ('NEEDS_MANUAL', 'SUBMITTED', 'WAITING_ANSWER', 'SUBMISSION_UNKNOWN', 'APPROVED', 'READY')"
+                    ).fetchall()
+                }
+        except Exception:
+            pass
 
         all_shortlisted = database.get_jobs(status="shortlisted", min_match_score=threshold, limit=30)
         if not all_shortlisted:
             all_shortlisted = database.get_jobs(status="shortlisted", limit=30)
 
+        filtered_shortlisted = [
+            j for j in all_shortlisted
+            if j.id not in handled_ids
+            and "python.org/jobs/" not in (getattr(j, "url", "") or "").lower()
+            and is_title_relevant(j.title, config.preferences.target_roles)
+            and is_location_acceptable(j, config.preferences.locations, config.jobs.allow_remote)
+        ]
+
         # Prioritize direct ATS portals first where automated form filling and submission succeed
         sorted_shortlisted = sorted(
-            all_shortlisted,
+            filtered_shortlisted,
             key=lambda x: (1 if is_direct_portal(x) else 0, x.match_score or 0),
             reverse=True,
         )
@@ -1807,7 +1883,6 @@ def run_daily_pipeline(
 
         if eligible:
             tailor_pipeline = ApplicationTailorPipeline()
-            from agent.apply.auto_apply import enqueue as auto_apply_enqueue, process as auto_apply_process
 
             for j in eligible:
                 console.print(f"\n[bold cyan]Completing application for: [white]{j.company}[/white] - {j.title} (Match: {j.match_score or 70:.0f}%)...[/bold cyan]")

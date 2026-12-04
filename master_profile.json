@@ -19,19 +19,19 @@
     {
       "name": "Docker",
       "category": "Databases & Cloud",
-      "evidence": "Used in 5 GitHub repositories (travel_expense_calculator, NextMail_Ai, servicedesk-pro (+2 more)) with 14,349 bytes of code",
+      "evidence": "Used in 6 GitHub repositories (SupplyChainIQ, travel_expense_calculator, NextMail_Ai (+3 more)) with 14,773 bytes of code",
       "source": "github"
     },
     {
       "name": "CSS",
       "category": "Languages",
-      "evidence": "Used in 9 GitHub repositories (ruchith_portfolio, travel_expense_calculator, NextMail_Ai (+6 more)) with 30,473 bytes of code",
+      "evidence": "Used in 10 GitHub repositories (ruchith_portfolio, SupplyChainIQ, travel_expense_calculator (+7 more)) with 30,621 bytes of code",
       "source": "github"
     },
     {
       "name": "HTML",
       "category": "Languages",
-      "evidence": "Used in 10 GitHub repositories (ruchith_portfolio, travel_expense_calculator, NextMail_Ai (+7 more)) with 10,459 bytes of code",
+      "evidence": "Used in 11 GitHub repositories (ruchith_portfolio, SupplyChainIQ, travel_expense_calculator (+8 more)) with 10,877 bytes of code",
       "source": "github"
     },
     {
@@ -43,13 +43,13 @@
     {
       "name": "JavaScript",
       "category": "Languages",
-      "evidence": "Used in 11 GitHub repositories (ruchith_portfolio, travel_expense_calculator, NextMail_Ai (+8 more)) with 232,549 bytes of code",
+      "evidence": "Used in 12 GitHub repositories (ruchith_portfolio, SupplyChainIQ, travel_expense_calculator (+9 more)) with 233,183 bytes of code",
       "source": "github"
     },
     {
       "name": "Python",
       "category": "Languages",
-      "evidence": "Used in 8 GitHub repositories (job-search-agent, servicedesk-pro, ai-change-impact-engine (+5 more)) with 1,505,990 bytes of code",
+      "evidence": "Used in 10 GitHub repositories (ruchith_portfolio, job-search-agent, SupplyChainIQ (+7 more)) with 2,067,951 bytes of code",
       "source": "github"
     },
     {
@@ -61,7 +61,7 @@
     {
       "name": "TypeScript",
       "category": "Languages",
-      "evidence": "Used in 6 GitHub repositories (ruchith_portfolio, travel_expense_calculator, NextMail_Ai (+3 more)) with 1,815,875 bytes of code",
+      "evidence": "Used in 7 GitHub repositories (ruchith_portfolio, SupplyChainIQ, travel_expense_calculator (+4 more)) with 2,049,611 bytes of code",
       "source": "github"
     },
     {
@@ -74,6 +74,12 @@
       "name": "Jinja",
       "category": "Specialized & Domain Skills",
       "evidence": "Used in 1 GitHub repositories (job-search-agent) with 6,467 bytes of code",
+      "source": "github"
+    },
+    {
+      "name": "Mako",
+      "category": "Specialized & Domain Skills",
+      "evidence": "Used in 1 GitHub repositories (SupplyChainIQ) with 635 bytes of code",
       "source": "github"
     },
     {
@@ -114,6 +120,33 @@
   ],
   "projects": [
     {
+      "name": "ruchith_portfolio",
+      "url": "https://github.com/Ruchith4560/ruchith_portfolio",
+      "stack": [
+        "CSS",
+        "HTML",
+        "Java",
+        "JavaScript",
+        "PostgreSQL",
+        "Python",
+        "React",
+        "Spring Boot",
+        "Tailwind CSS",
+        "TypeScript",
+        "Vite"
+      ],
+      "description": "A full-stack developer portfolio and dynamic content management platform engineered with React 18 + TypeScript + Vite + Tailwind CSS on the frontend, and Java 21 + Spring Boot 3.3 + Spring Security + JPA / Hibernate on the backend, backed by PostgreSQL. Inspired by an editorial dark aesthetic...",
+      "highlights": [
+        {
+          "text": "A full-stack developer portfolio and dynamic content management platform engineered with React 18 + TypeScript + Vite + Tailwind CSS on the frontend, and Java 21 + Spring Boot 3.3 + Spring Security + JPA / Hibernate on the backend, backed by PostgreSQL. Inspired by an editorial dark aesthetic...",
+          "metrics": null,
+          "source": "github"
+        }
+      ],
+      "stars": 0,
+      "source": "github"
+    },
+    {
       "name": "job-search-agent",
       "url": "https://github.com/Ruchith4560/job-search-agent",
       "stack": [
@@ -134,24 +167,21 @@
       "source": "github"
     },
     {
-      "name": "ruchith_portfolio",
-      "url": "https://github.com/Ruchith4560/ruchith_portfolio",
+      "name": "SupplyChainIQ",
+      "url": "https://github.com/Ruchith4560/SupplyChainIQ",
       "stack": [
         "CSS",
+        "Docker",
         "HTML",
-        "Java",
         "JavaScript",
-        "PostgreSQL",
-        "React",
-        "Spring Boot",
-        "Tailwind CSS",
-        "TypeScript",
-        "Vite"
+        "Mako",
+        "Python",
+        "TypeScript"
       ],
-      "description": "A full-stack developer portfolio and dynamic content management platform engineered with React 18 + TypeScript + Vite + Tailwind CSS on the frontend, and Java 21 + Spring Boot 3.3 + Spring Security + JPA / Hibernate on the backend, backed by PostgreSQL. Inspired by an editorial dark aesthetic...",
+      "description": "> Know what is delayed, what will run out, and what action to take. SupplyChainIQ is a full-stack, decision-support supply chain intelligence platform combining relational operations management, machine learning delay prediction, time-series demand forecasting, six-category risk detection,...",
       "highlights": [
         {
-          "text": "A full-stack developer portfolio and dynamic content management platform engineered with React 18 + TypeScript + Vite + Tailwind CSS on the frontend, and Java 21 + Spring Boot 3.3 + Spring Security + JPA / Hibernate on the backend, backed by PostgreSQL. Inspired by an editorial dark aesthetic...",
+          "text": "> Know what is delayed, what will run out, and what action to take. SupplyChainIQ is a full-stack, decision-support supply chain intelligence platform combining relational operations management, machine learning delay prediction, time-series demand forecasting, six-category risk detection,...",
           "metrics": null,
           "source": "github"
         }
@@ -496,5 +526,5 @@
   "certifications": [],
   "conflicts": [],
   "version": "1.1",
-  "last_updated": "2026-11-26T08:51:07.753715+00:00"
+  "last_updated": "2026-12-04T01:32:41.666438+00:00"
 }

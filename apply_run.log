@@ -1,24 +1,5 @@
 -> Roboflow | Forward Deployed Engineer
   [adapter] Using 'generic' adapter for Roboflow (https://jobicy.com/jobs/155803-forward-deployed-engineer-7...)
   filled 1 fields, 0 unknown required
-  result: READY
--> Canonical | Cloud Support Engineer
-  [adapter] Using 'greenhouse' adapter for Canonical (https://job-boards.greenhouse.io/canonical/jobs/2456563...)
-  filled 45 fields, 2 unknown required
-  [warn] Could not deliver email '[Job Agent Action Required] Additional info needed for Canonical - Cloud Support Engineer [JOB-94b90252]': Connection unexpectedly closed
-  result: WAITING_ANSWER
--> Clicksoft Solutions | Java Full Stack Developer (Fresher)
-  [adapter] Using 'generic' adapter for Clicksoft Solutions (https://in.linkedin.com/jobs/view/java-full-stack-developer-...)
-  filled 0 fields, 0 unknown required
-  [manual] Clicksoft Solutions: No application form fields detected on listing page (manual apply or external link required)
-  result: NEEDS_MANUAL
--> micro1 | ML Engineer
-  [adapter] Using 'generic' adapter for micro1 (https://himalayas.app/companies/micro1/jobs/ml-engineer-5857...)
-  filled 0 fields, 0 unknown required
-  [manual] micro1: No application form fields detected on listing page (manual apply or external link required)
-  result: NEEDS_MANUAL
--> Constructor | FullStack Engineer - Prospect Data Solutions
-  [adapter] Using 'generic' adapter for Constructor (https://www.arbeitnow.com/jobs/companies/constructor/fullsta...)
-  filled 1 fields, 0 unknown required
-  [warn] Could not deliver email '[Job Agent] Please finish manually: Constructor - FullStack Engineer - Prospect Data Solutions': Connection unexpectedly closed
+  [warn] Could not deliver email '[Job Agent] Please finish manually: Roboflow - Forward Deployed Engineer': Connection unexpectedly closed
   result: NEEDS_MANUAL

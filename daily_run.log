@@ -4,35 +4,72 @@
 =================================================================
 
 Step 0: Checking GitHub (Ruchith4560) & LinkedIn for new projects...
-[11:53:37] INFO     GitHub client initialized with token authentication.        
+[14:47:26] INFO     GitHub client initialized with token authentication.        
            INFO     Fetching public repositories for user 'Ruchith4560'...      
-[11:53:38] INFO     [1] Ingesting repository: job-search-agent                  
-[11:53:39] INFO     [2] Ingesting repository: ruchith_portfolio                 
-[11:53:40] INFO     [3] Ingesting repository: SupplyChainIQ                     
-[11:53:41] INFO     [4] Ingesting repository: travel_expense_calculator         
-[11:53:42] INFO     [5] Ingesting repository: NextMail_Ai                       
-[11:53:43] INFO     [6] Ingesting repository: servicedesk-pro                   
-[11:53:44] INFO     [7] Ingesting repository: ai-change-impact-engine           
-[11:53:45] INFO     [8] Ingesting repository:                                   
+[14:47:27] INFO     [1] Ingesting repository: ruchith_portfolio                 
+[14:47:28] INFO     [2] Ingesting repository: campusflow_ai                     
+[14:47:29] INFO     [3] Ingesting repository: job-search-agent                  
+[14:47:30] INFO     [4] Ingesting repository: SupplyChainIQ                     
+[14:47:31] INFO     [5] Ingesting repository: travel_expense_calculator         
+[14:47:32] INFO     [6] Ingesting repository: NextMail_Ai                       
+[14:47:33] INFO     [7] Ingesting repository: servicedesk-pro                   
+[14:47:34] INFO     [8] Ingesting repository: ai-change-impact-engine           
+[14:47:35] INFO     [9] Ingesting repository:                                   
                     finiancial-fraud-investigation-platform                     
-[11:53:46] INFO     [9] Ingesting repository: mern-full-stack-task-3            
-[11:53:47] INFO     [10] Ingesting repository: mern-fullstack-task-2            
-[11:53:48] INFO     [11] Ingesting repository: mern-full-stack-task-1           
-[11:53:49] INFO     [12] Ingesting repository: mern-task-manager-backend        
-[11:53:50] INFO     [13] Ingesting repository: DHVANISENSE                      
-[11:53:51] INFO     [14] Ingesting repository: INTELLI-CREDIT                   
-           INFO     [15] Ingesting repository: ai_resume_analyzer               
-[11:53:52] INFO     [16] Ingesting repository: Ai_finance_tracker               
-[11:53:53] INFO     [17] Ingesting repository: smart-ai-healthcare-system       
-[11:53:54] INFO     [18] Ingesting repository: coderefine                       
-[11:53:55] INFO     [19] Ingesting repository: git_course                       
-[11:53:56] INFO     [20] Ingesting repository: devops_course-                   
-[11:53:57] INFO     Master profile is already up-to-date with GitHub and        
-                    LinkedIn.                                                   
+[14:47:36] INFO     [10] Ingesting repository: mern-full-stack-task-3           
+[14:47:37] INFO     [11] Ingesting repository: mern-fullstack-task-2            
+[14:47:38] INFO     [12] Ingesting repository: mern-full-stack-task-1           
+[14:47:39] INFO     [13] Ingesting repository: mern-task-manager-backend        
+[14:47:40] INFO     [14] Ingesting repository: DHVANISENSE                      
+           INFO     [15] Ingesting repository: INTELLI-CREDIT                   
+[14:47:41] INFO     [16] Ingesting repository: ai_resume_analyzer               
+[14:47:42] INFO     [17] Ingesting repository: Ai_finance_tracker               
+[14:47:43] INFO     [18] Ingesting repository: smart-ai-healthcare-system       
+[14:47:44] INFO     [19] Ingesting repository: coderefine                       
+[14:47:45] INFO     [20] Ingesting repository: git_course                       
+[14:47:46] INFO     [21] Ingesting repository: devops_course-                   
+[14:47:47] INFO     Synchronizing profile: 1 new repo(s), 0 updated repo(s),    
+                    LinkedIn updated=False.                                     
+           INFO     Fetching public repositories for user 'Ruchith4560'...      
+[14:47:48] INFO     [1] Ingesting repository: ruchith_portfolio                 
+[14:47:49] INFO     [2] Ingesting repository: campusflow_ai                     
+[14:47:51] INFO     [3] Ingesting repository: job-search-agent                  
+[14:47:52] INFO     [4] Ingesting repository: SupplyChainIQ                     
+[14:47:54] INFO     [5] Ingesting repository: travel_expense_calculator         
+[14:47:55] INFO     [6] Ingesting repository: NextMail_Ai                       
+[14:47:57] INFO     [7] Ingesting repository: servicedesk-pro                   
+[14:47:58] INFO     [8] Ingesting repository: ai-change-impact-engine           
+[14:48:01] INFO     [9] Ingesting repository:                                   
+                    finiancial-fraud-investigation-platform                     
+[14:48:02] INFO     [10] Ingesting repository: mern-full-stack-task-3           
+[14:48:04] INFO     [11] Ingesting repository: mern-fullstack-task-2            
+[14:48:05] INFO     [12] Ingesting repository: mern-full-stack-task-1           
+[14:48:07] INFO     [13] Ingesting repository: mern-task-manager-backend        
+[14:48:08] INFO     [14] Ingesting repository: DHVANISENSE                      
+[14:48:10] INFO     [15] Ingesting repository: INTELLI-CREDIT                   
+[14:48:11] INFO     [16] Ingesting repository: ai_resume_analyzer               
+[14:48:13] INFO     [17] Ingesting repository: Ai_finance_tracker               
+[14:48:14] INFO     [18] Ingesting repository: smart-ai-healthcare-system       
+[14:48:15] INFO     [19] Ingesting repository: coderefine                       
+[14:48:17] INFO     [20] Ingesting repository: git_course                       
+[14:48:18] INFO     [21] Ingesting repository: devops_course-                   
+[14:48:20] INFO     Successfully saved 21 repositories to data/raw/github.json  
+           INFO     Ingested 21 repositories for Ruchith4560.                   
+           INFO     Master profile successfully saved to master_profile.json    
+           INFO     Saved synchronized master profile v1.1 to                   
+                    master_profile.json                                         
            INFO     Resume successfully passed all verification checks against  
                     master profile.                                             
            INFO     Master resume ATS check passed: 100% (Target >85% met).     
-  Profile is up-to-date with GitHub & LinkedIn (Master Resume ATS: 100%).
+           INFO     Saved PDF resume to                                         
+                    data/output/RuchithMacha_Master_Resume.pdf                  
+           INFO     Saved PDF resume to data/output/resume.pdf                  
+           INFO     Saved DOCX resume to                                        
+                    data/output/RuchithMacha_Master_Resume.docx                 
+           INFO     Saved DOCX resume to data/output/resume.docx                
+           INFO     Master resume re-compiled and optimized! ATS Score: 100%    
+                    (Target >85% met: True).                                    
+  Synced new projects (campusflow_ai)! Resume ATS Score: 100%
 
 Step 0.5: Checking inbox for candidate replies & digest approvals...
            INFO     IMAP check skipped: GMAIL_APP_PASSWORD is not set.          
@@ -45,17 +82,20 @@ freshersworld, indian_portals, enterprise_careers, smartrecruiters, arbeitnow,
 jobicy, himalayas, python_org, greenhouse, lever...
            INFO     Executing fetcher for 'linkedin' (limit: 30)...             
            INFO     [linkedin] Fetching jobs from LinkedIn public search...     
-[11:53:58] INFO     [linkedin] Successfully retrieved 25 jobs.                  
-           INFO     [linkedin] Ingested 25 raw jobs.                            
+           WARNING  [linkedin] HTTP 429 for query Software Engineer Intern      
+           WARNING  [linkedin] HTTP 429 for query SDE Intern                    
+           WARNING  [linkedin] HTTP 429 for query Full Stack Developer Intern   
+           INFO     [linkedin] Successfully retrieved 0 jobs.                   
+           INFO     [linkedin] Ingested 0 raw jobs.                             
            INFO     Executing fetcher for 'internshala' (limit: 30)...          
            INFO     [internshala] Fetching student internships from             
                     Internshala...                                              
-[11:53:59] INFO     [internshala] Successfully retrieved 30 jobs.               
+[14:48:21] INFO     [internshala] Successfully retrieved 30 jobs.               
            INFO     [internshala] Ingested 30 raw jobs.                         
            INFO     Executing fetcher for 'unstop' (limit: 30)...               
            INFO     [unstop] Fetching student internships from Unstop...        
-[11:54:02] INFO     [unstop] Successfully retrieved 20 jobs.                    
-           INFO     [unstop] Ingested 20 raw jobs.                              
+[14:48:24] INFO     [unstop] Successfully retrieved 23 jobs.                    
+           INFO     [unstop] Ingested 23 raw jobs.                              
            INFO     Executing fetcher for 'freshersworld' (limit: 30)...        
            INFO     [freshersworld] Fetching fresher jobs from Freshersworld... 
            INFO     [freshersworld] Successfully retrieved 0 jobs.              
@@ -63,20 +103,20 @@ jobicy, himalayas, python_org, greenhouse, lever...
            INFO     Executing fetcher for 'indian_portals' (limit: 30)...       
            INFO     [indian_portals] Fetching jobs across Indian portals        
                     (Foundit, TimesJobs, WorkIndia, Apna, Hirist)...            
-[11:54:04] INFO     [indian_portals] Successfully retrieved 0 jobs.             
+[14:48:26] INFO     [indian_portals] Successfully retrieved 0 jobs.             
            INFO     [indian_portals] Ingested 0 raw jobs.                       
            INFO     Executing fetcher for 'enterprise_careers' (limit: 30)...   
            INFO     [enterprise_careers] Querying 68 official enterprise career 
                     pages...                                                    
-[11:54:07] INFO     [enterprise_careers] Successfully retrieved 30 jobs.        
+[14:48:28] INFO     [enterprise_careers] Successfully retrieved 30 jobs.        
            INFO     [enterprise_careers] Ingested 30 raw jobs.                  
            INFO     Executing fetcher for 'smartrecruiters' (limit: 30)...      
            INFO     [smartrecruiters] Fetching from 4 company career portals... 
-           INFO     [smartrecruiters] Successfully retrieved 22 jobs.           
-           INFO     [smartrecruiters] Ingested 22 raw jobs.                     
+[14:48:29] INFO     [smartrecruiters] Successfully retrieved 23 jobs.           
+           INFO     [smartrecruiters] Ingested 23 raw jobs.                     
            INFO     Executing fetcher for 'arbeitnow' (limit: 30)...            
            INFO     [arbeitnow] Fetching jobs from Arbeitnow API...             
-[11:54:08] INFO     [arbeitnow] Successfully retrieved 30 jobs.                 
+           INFO     [arbeitnow] Successfully retrieved 30 jobs.                 
            INFO     [arbeitnow] Ingested 30 raw jobs.                           
            INFO     Executing fetcher for 'jobicy' (limit: 30)...               
            INFO     [jobicy] Fetching jobs from Jobicy API...                   
@@ -88,7 +128,7 @@ jobicy, himalayas, python_org, greenhouse, lever...
            INFO     [himalayas] Ingested 20 raw jobs.                           
            INFO     Executing fetcher for 'python_org' (limit: 30)...           
            INFO     [python_org] Fetching jobs from python.org RSS feed...      
-           INFO     [python_org] Successfully retrieved 20 jobs.                
+[14:48:30] INFO     [python_org] Successfully retrieved 20 jobs.                
            INFO     [python_org] Ingested 20 raw jobs.                          
            INFO     Executing fetcher for 'greenhouse' (limit: 30)...           
            INFO     [greenhouse] Fetching jobs for company 'canonical'...       
@@ -96,52 +136,19 @@ jobicy, himalayas, python_org, greenhouse, lever...
            INFO     [greenhouse] Ingested 30 raw jobs.                          
            INFO     Executing fetcher for 'lever' (limit: 30)...                
            INFO     [lever] Fetching jobs for company 'palantir'...             
-[11:54:09] INFO     [lever] Successfully retrieved 30 jobs.                     
+[14:48:31] INFO     [lever] Successfully retrieved 30 jobs.                     
            INFO     [lever] Ingested 30 raw jobs.                               
-           INFO     Deduplicated 287 raw jobs down to 259 unique postings.      
-           INFO     Hard filtering: 32 accepted, 227 rejected out of 259 jobs.  
-           INFO     Database sync complete: 3 newly inserted, 29 updated. Total 
-                    active: 726                                                 
-          Discovered Opportunities (Accepted: 32 | Filtered Out: 227)           
+           INFO     Deduplicated 266 raw jobs down to 249 unique postings.      
+           INFO     Hard filtering: 34 accepted, 215 rejected out of 249 jobs.  
+           INFO     Database sync complete: 10 newly inserted, 24 updated. Total
+                    active: 736                                                 
+          Discovered Opportunities (Accepted: 34 | Filtered Out: 215)           
 ┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
 ┃ Title         ┃ Company       ┃ Location      ┃ Source       ┃ URL           ┃
 ┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
-│ Software      │ Subspace      │ Bengaluru,    │ linkedin     │ https://in.l… │
-│ Development   │               │ Karnataka,    │              │               │
-│ Internship    │               │ ...           │              │               │
-│ ...           │               │               │              │               │
-│ Software      │ Bluebex       │ Bengaluru,    │ linkedin     │ https://in.l… │
-│ Engineer      │               │ Karnataka,    │              │               │
-│ Intern        │               │ ...           │              │               │
-│ Full Stack    │ Stackular     │ Hyderabad,    │ linkedin     │ https://in.l… │
-│ Developer     │               │ Telangana,    │              │               │
-│ Intern        │               │ ...           │              │               │
-│ Software      │ SwiftB2B      │ Greater       │ linkedin     │ https://in.l… │
-│ Engineer      │               │ Bengaluru     │              │               │
-│ (Internship)  │               │ Area          │              │               │
-│ Python AI     │ techolution   │ Hyderabad,    │ linkedin     │ https://in.l… │
-│ Intern        │               │ Telangana,    │              │               │
-│               │               │ ...           │              │               │
-│ AI Research   │ Proofpoint    │ Hyderabad,    │ linkedin     │ https://in.l… │
-│ Intern        │               │ Telangana,    │              │               │
-│               │               │ ...           │              │               │
-│ Research      │ Marvell       │ Hyderabad,    │ linkedin     │ https://in.l… │
-│ Intern,       │ Technology    │ Telangana,    │              │               │
-│ Physical AI   │               │ ...           │              │               │
-│ and...        │               │               │              │               │
-│ Research      │ Marvell       │ Hyderabad,    │ linkedin     │ https://in.l… │
-│ Intern (PhD), │ Technology    │ Telangana,    │              │               │
-│ Storage S...  │               │ ...           │              │               │
-│ Full Stack    │ CAST          │ Greater       │ linkedin     │ https://in.l… │
-│ Intern        │               │ Bengaluru     │              │               │
-│               │               │ Area          │              │               │
-│ Work From     │ Nayepankh     │ Remote / Work │ internshala  │ https://inte… │
-│ Home Software │ Foundation    │ From Home     │              │               │
-│ Developm...   │               │               │              │               │
-│ Work From     │ Hope Behind   │ Remote / Work │ internshala  │ https://inte… │
-│ Home Part     │ Tails         │ From Home     │              │               │
-│ Time          │ Foundation    │               │              │               │
-│ Softwar...    │               │               │              │               │
+│ Work From     │ Oblytech      │ Remote / Work │ internshala  │ https://inte… │
+│ Home Software │ India Private │ From Home     │              │               │
+│ Developm...   │ Limited       │               │              │               │
 │ Work From     │ Basti Ki      │ Remote / Work │ internshala  │ https://inte… │
 │ Home Software │ Pathshala     │ From Home     │              │               │
 │ Developm...   │ Foundation    │               │              │               │
@@ -149,12 +156,52 @@ jobicy, himalayas, python_org, greenhouse, lever...
 │ Home Part     │ Foundation    │ From Home     │              │               │
 │ Time          │               │               │              │               │
 │ Softwar...    │               │               │              │               │
+│ Work From     │ Ndfm Business │ Remote / Work │ internshala  │ https://inte… │
+│ Home Software │ World Pvt Ltd │ From Home     │              │               │
+│ Developm...   │               │               │              │               │
 │ Work From     │ Women First   │ Remote / Work │ internshala  │ https://inte… │
 │ Home Software │ India         │ From Home     │              │               │
 │ Developm...   │ Foundation    │               │              │               │
+│ Work From     │ Hope Behind   │ Remote / Work │ internshala  │ https://inte… │
+│ Home Software │ Tails         │ From Home     │              │               │
+│ Developm...   │ Foundation    │               │              │               │
+│ Work From     │ Nayepankh     │ Remote / Work │ internshala  │ https://inte… │
+│ Home Software │ Foundation    │ From Home     │              │               │
+│ Developm...   │               │               │              │               │
+│ Work From     │ Underpin      │ Remote / Work │ internshala  │ https://inte… │
+│ Home Full     │ Services      │ From Home     │              │               │
+│ Stack         │               │               │              │               │
+│ Develo...     │               │               │              │               │
+│ Work From     │ Quadb Tech    │ Remote / Work │ internshala  │ https://inte… │
+│ Home Unity    │               │ From Home     │              │               │
+│ Developer     │               │               │              │               │
+│ I...          │               │               │              │               │
+│ Work From     │ Nayepankh     │ Remote / Work │ internshala  │ https://inte… │
+│ Home Python   │ Foundation    │ From Home     │              │               │
+│ Developmen... │               │               │              │               │
+│ Work From     │ Nayepankh     │ Remote / Work │ internshala  │ https://inte… │
+│ Home Java     │ Foundation    │ From Home     │              │               │
+│ Development   │               │               │              │               │
+│ ...           │               │               │              │               │
+│ Work From     │ Queens Of     │ Remote / Work │ internshala  │ https://inte… │
+│ Home Python   │ Change        │ From Home     │              │               │
+│ Developmen... │ Foundation    │               │              │               │
+│ PreGrad AI/ML │ Pregrad       │ India /       │ unstop       │ https://unst… │
+│ Bootcamp      │               │ Hybrid /      │              │               │
+│ Internship    │               │ Remote        │              │               │
+│ Python AI     │ Toadster      │ India /       │ unstop       │ https://unst… │
+│ Developer     │ Technologies  │ Hybrid /      │              │               │
+│ Trainee       │ Pvt Ltd.      │ Remote        │              │               │
+│ Inte...       │               │               │              │               │
 │ Forward       │ Paytm         │ Bangalore,    │ official_ca… │ https://jobs… │
 │ Deployed      │               │ Karnataka     │              │               │
 │ Engineer      │               │               │              │               │
+│ Reliability   │ Boschgroup    │ Bengaluru, in │ smartrecrui… │ https://jobs… │
+│ Engineer _CV  │               │               │              │               │
+│ Mechanical    │ Boschgroup    │ Bengaluru, in │ smartrecrui… │ https://jobs… │
+│ Design        │               │               │              │               │
+│ Engineer      │               │               │              │               │
+│ (Spec...      │               │               │              │               │
 │ Junior /      │ Pandalogic    │ Remote /      │ python_org   │ https://www.… │
 │ Mid-level     │               │ Hybrid        │              │               │
 │ Python        │               │               │              │               │
@@ -167,44 +214,33 @@ jobicy, himalayas, python_org, greenhouse, lever...
 │ Developer     │ Technologies  │ Hybrid        │              │               │
 │ Intern        │ Pvt Ltd       │               │              │               │
 │ (Pytho...     │               │               │              │               │
-│ Research      │ TGScope       │ Remote /      │ python_org   │ https://www.… │
-│ Engineer,     │               │ Hybrid        │              │               │
-│ Multilingual  │               │               │              │               │
-│ ...           │               │               │              │               │
-│ Data/ML       │ Odette        │ Remote /      │ python_org   │ https://www.… │
-│ Engineer      │ Technologies  │ Hybrid        │              │               │
-│ (Python)      │               │               │              │               │
 └───────────────┴───────────────┴───────────────┴──────────────┴───────────────┘
-... and 12 more jobs displayed
+... and 14 more jobs displayed
 
-Sync Summary: 3 new jobs inserted, 29 updated. Total active in SQLite 
-(data/tracker.db): 726.
+Sync Summary: 10 new jobs inserted, 24 updated. Total active in SQLite 
+(data/tracker.db): 736.
 
 Step 2/5: Scoring opportunities against student profile (Threshold 70+)...
-Matching 298 jobs against profile for Ruchith Macha (Shortlist: top 120 by 
+Matching 307 jobs against profile for Ruchith Macha (Shortlist: top 120 by 
 vector similarity | Threshold: 70/100)...
-           INFO     Vector shortlisting complete: evaluated 298 jobs, selected  
+           INFO     Vector shortlisting complete: evaluated 307 jobs, selected  
                     top 120 (score range: 0.05 - 0.01)                          
-[11:54:10] INFO     Updated 2 qualified jobs to 'shortlisted' status in         
+           INFO     Updated 1 qualified jobs to 'shortlisted' status in         
                     database.                                                   
-           INFO     Matching complete: 120 evaluated, 2 qualified above         
+           INFO     Matching complete: 120 evaluated, 1 qualified above         
                     threshold 70.                                               
                  Ranked Matches Above Score Threshold (70/100)                  
 ┏━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┓
 ┃      ┃        ┃            ┃            ┃ Matched   ┃            ┃           ┃
 ┃ Rank ┃  Score ┃ Job Title  ┃ Company    ┃ Skills    ┃ Skill Gaps ┃ Recommen… ┃
 ┡━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━┩
-│   #1 │ 72/100 │ SDE Intern │ Aleph      │ N/A       │ None       │ Good      │
-│      │        │ (Full      │ Technolog… │           │            │ Match     │
-│      │        │ Stack      │            │           │            │           │
-│      │        │ &amp; A    │            │           │            │           │
-│   #2 │ 71/100 │ Software   │ Nestack    │ Java,     │ Go         │ Good      │
+│   #1 │ 71/100 │ Software   │ Nestack    │ Java,     │ Go         │ Good      │
 │      │        │ Developer  │ Technolog… │ Python    │            │ Match     │
 │      │        │ Intern     │ Pvt Ltd    │           │            │           │
 │      │        │ (Pyt       │            │           │            │           │
 └──────┴────────┴────────────┴────────────┴───────────┴────────────┴───────────┘
 
-Matching Summary: 2 jobs met the 70+ score threshold and were marked as 
+Matching Summary: 1 jobs met the 70+ score threshold and were marked as 
 'shortlisted' in SQLite.
 
 Step 3/5: Generating daily HTML email digest and attaching tailored resumes...
@@ -286,7 +322,7 @@ Internship...
            INFO     Saved DOCX resume to                                        
                     data/output/mintoak_innovation_pvt_ltd_python_internship/tai
                     lored_resume.docx                                           
-           INFO     Cover letter PDF saved to:                                  
+[14:48:32] INFO     Cover letter PDF saved to:                                  
                     data/output/mintoak_innovation_pvt_ltd_python_internship/cov
                     er_letter.pdf                                               
            INFO     Cover letter DOCX saved to:                                 
@@ -410,7 +446,7 @@ Immediate Joiners...
            INFO     Saved DOCX resume to                                        
                     data/output/codyflect_backend_developer_internship/tailored_
                     resume.docx                                                 
-[11:54:11] INFO     Cover letter PDF saved to:                                  
+           INFO     Cover letter PDF saved to:                                  
                     data/output/codyflect_backend_developer_internship/cover_let
                     ter.pdf                                                     
            INFO     Cover letter DOCX saved to:                                 
@@ -514,7 +550,7 @@ Internship...
            INFO     Cover letter TXT saved to:                                  
                     data/output/greedygame_full_stack_developer_intern/cover_let
                     ter.txt                                                     
-           INFO     Updated status for job f9cb8140e5e125fd to 'tailored' with  
+[14:48:33] INFO     Updated status for job f9cb8140e5e125fd to 'tailored' with  
                     ATS score 98%.                                              
            INFO     Saved daily email HTML preview to:                          
                     data/output/daily_email_preview.html                        
@@ -534,14 +570,14 @@ Step 4/5: Generating tracker digest and readying application queue...
            INFO     Daily digest report saved to: data/daily_digest.md          
 
 
-             Daily Job Search Digest - Wednesday, December 09, 2026             
+             Daily Job Search Digest - Thursday, December 10, 2026              
 
 Candidate: Ruchith Macha                                                        
 
 [PIPELINE] Pipeline Overview                                                    
 
- • Total Opportunities Tracked: 726                                             
- • In Progress (Shortlisted/Tailored): 18                                       
+ • Total Opportunities Tracked: 736                                             
+ • In Progress (Shortlisted/Tailored): 17                                       
  • Submitted Applications: 1                                                    
  • Active Interviews/Offers: 0                                                  
 
@@ -549,8 +585,6 @@ Candidate: Ruchith Macha
 
 Ready for Tailoring:                                                            
 
- • Aleph Technologies - SDE Intern (Full Stack & AI) (dad9bc27) -> Run python   
-   main.py tailor dad9bc27                                                      
  • Nestack Technologies Pvt Ltd - Software Developer Intern (Python /           
    Full-Stack) (21685faa) -> Run python main.py tailor 21685faa                 
 
@@ -585,49 +619,7 @@ Daily digest saved to:
 Step 5/5: Executing autonomous job application process (Target: top 2 
 positions)...
 No applications pending in queue (0 in APPROVED or READY state).
-
-Completing application for: Aleph Technologies - SDE Intern (Full Stack &amp; 
-AI) (Match: 72%)...
-           INFO     Preparing tailored application packet in:                   
-                    data/output/aleph_technologies_sde_intern_full_stack_amp_ai 
-           INFO     Resume successfully passed all verification checks against  
-                    master profile.                                             
-           INFO     Tailored resume generated for Aleph Technologies - SDE      
-                    Intern (Full Stack &amp; AI) (ATS Score: 98%, 0 matched     
-                    skills).                                                    
-           INFO     Saved PDF resume to                                         
-                    data/output/aleph_technologies_sde_intern_full_stack_amp_ai/
-                    RuchithMacha_SdeInternFullStackAmpAi_AlephTechnologies.pdf  
-           INFO     Saved PDF resume to                                         
-                    data/output/aleph_technologies_sde_intern_full_stack_amp_ai/
-                    tailored_resume.pdf                                         
-           INFO     Saved DOCX resume to                                        
-                    data/output/aleph_technologies_sde_intern_full_stack_amp_ai/
-                    RuchithMacha_SdeInternFullStackAmpAi_AlephTechnologies.docx 
-           INFO     Saved DOCX resume to                                        
-                    data/output/aleph_technologies_sde_intern_full_stack_amp_ai/
-                    tailored_resume.docx                                        
-           INFO     Cover letter PDF saved to:                                  
-                    data/output/aleph_technologies_sde_intern_full_stack_amp_ai/
-                    cover_letter.pdf                                            
-           INFO     Cover letter DOCX saved to:                                 
-                    data/output/aleph_technologies_sde_intern_full_stack_amp_ai/
-                    cover_letter.docx                                           
-           INFO     Cover letter TXT saved to:                                  
-                    data/output/aleph_technologies_sde_intern_full_stack_amp_ai/
-                    cover_letter.txt                                            
-           INFO     Updated status for job dad9bc2779ffb439 to 'tailored' with  
-                    ATS score 98%.                                              
-  Tailored ATS resume (>85%) and cover letter generated for Aleph Technologies.
-  Executing automated browser application on Aleph Technologies's official 
-portal...
-  [adapter] Using 'generic' adapter for Aleph Technologies (https://in.linkedin.com/jobs/view/sde-intern-full-stack-ai-a...)
-  filled 0 fields, 0 unknown required
-  [manual] Aleph Technologies: No application form fields detected on listing page (manual apply or external link required)
-  [NEEDS MANUAL] Aleph Technologies requires manual candidate action (login wall
-/ CAPTCHA). Direct portal link: 
-https://in.linkedin.com/jobs/view/sde-intern-full-stack-ai-at-aleph-technologies
--4490204903
+  No unapplied shortlisted positions currently waiting in queue.
 
 Additional qualified positions available for manual review:
   #1 Nestack Technologies Pvt Ltd - Software Developer Intern (Python / 

@@ -19,19 +19,19 @@
     {
       "name": "Docker",
       "category": "Databases & Cloud",
-      "evidence": "Used in 6 GitHub repositories (SupplyChainIQ, travel_expense_calculator, NextMail_Ai (+3 more)) with 14,773 bytes of code",
+      "evidence": "Used in 7 GitHub repositories (campusflow_ai, SupplyChainIQ, travel_expense_calculator (+4 more)) with 15,152 bytes of code",
       "source": "github"
     },
     {
       "name": "CSS",
       "category": "Languages",
-      "evidence": "Used in 10 GitHub repositories (ruchith_portfolio, SupplyChainIQ, travel_expense_calculator (+7 more)) with 30,621 bytes of code",
+      "evidence": "Used in 11 GitHub repositories (ruchith_portfolio, campusflow_ai, SupplyChainIQ (+8 more)) with 32,448 bytes of code",
       "source": "github"
     },
     {
       "name": "HTML",
       "category": "Languages",
-      "evidence": "Used in 11 GitHub repositories (ruchith_portfolio, SupplyChainIQ, travel_expense_calculator (+8 more)) with 10,877 bytes of code",
+      "evidence": "Used in 12 GitHub repositories (ruchith_portfolio, campusflow_ai, SupplyChainIQ (+9 more)) with 11,682 bytes of code",
       "source": "github"
     },
     {
@@ -43,13 +43,13 @@
     {
       "name": "JavaScript",
       "category": "Languages",
-      "evidence": "Used in 12 GitHub repositories (ruchith_portfolio, SupplyChainIQ, travel_expense_calculator (+9 more)) with 233,183 bytes of code",
+      "evidence": "Used in 13 GitHub repositories (ruchith_portfolio, campusflow_ai, SupplyChainIQ (+10 more)) with 487,189 bytes of code",
       "source": "github"
     },
     {
       "name": "Python",
       "category": "Languages",
-      "evidence": "Used in 10 GitHub repositories (ruchith_portfolio, job-search-agent, SupplyChainIQ (+7 more)) with 2,067,951 bytes of code",
+      "evidence": "Used in 11 GitHub repositories (ruchith_portfolio, campusflow_ai, job-search-agent (+8 more)) with 2,268,771 bytes of code",
       "source": "github"
     },
     {
@@ -139,6 +139,27 @@
       "highlights": [
         {
           "text": "A full-stack developer portfolio and dynamic content management platform engineered with React 18 + TypeScript + Vite + Tailwind CSS on the frontend, and Java 21 + Spring Boot 3.3 + Spring Security + JPA / Hibernate on the backend, backed by PostgreSQL. Inspired by an editorial dark aesthetic...",
+          "metrics": null,
+          "source": "github"
+        }
+      ],
+      "stars": 0,
+      "source": "github"
+    },
+    {
+      "name": "campusflow_ai",
+      "url": "https://github.com/Ruchith4560/campusflow_ai",
+      "stack": [
+        "CSS",
+        "Docker",
+        "HTML",
+        "JavaScript",
+        "Python"
+      ],
+      "description": "Tagline: \"Right Student. Right Support. Right Time.\" Built for ServiceNow Co-Innovation Day under the challenge track: Student Triage & Routing – Help students reach the right support quickly. CampusFlow AI is a full-stack, role-based enterprise SaaS student support platform that combines...",
+      "highlights": [
+        {
+          "text": "Tagline: \"Right Student. Right Support. Right Time.\" Built for ServiceNow Co-Innovation Day under the challenge track: Student Triage & Routing – Help students reach the right support quickly. CampusFlow AI is a full-stack, role-based enterprise SaaS student support platform that combines...",
           "metrics": null,
           "source": "github"
         }
@@ -526,5 +547,5 @@
   "certifications": [],
   "conflicts": [],
   "version": "1.1",
-  "last_updated": "2026-12-04T01:32:41.666438+00:00"
+  "last_updated": "2026-12-10T14:48:20.333861+00:00"
 }

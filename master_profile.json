@@ -49,7 +49,7 @@
     {
       "name": "Python",
       "category": "Languages",
-      "evidence": "Used in 11 GitHub repositories (ruchith_portfolio, campusflow_ai, job-search-agent (+8 more)) with 2,268,771 bytes of code",
+      "evidence": "Used in 11 GitHub repositories (ruchith_portfolio, job-search-agent, campusflow_ai (+8 more)) with 2,268,771 bytes of code",
       "source": "github"
     },
     {
@@ -147,23 +147,11 @@
       "source": "github"
     },
     {
-      "name": "campusflow_ai",
-      "url": "https://github.com/Ruchith4560/campusflow_ai",
-      "stack": [
-        "CSS",
-        "Docker",
-        "HTML",
-        "JavaScript",
-        "Python"
-      ],
-      "description": "Tagline: \"Right Student. Right Support. Right Time.\" Built for ServiceNow Co-Innovation Day under the challenge track: Student Triage & Routing – Help students reach the right support quickly. CampusFlow AI is a full-stack, role-based enterprise SaaS student support platform that combines...",
-      "highlights": [
-        {
-          "text": "Tagline: \"Right Student. Right Support. Right Time.\" Built for ServiceNow Co-Innovation Day under the challenge track: Student Triage & Routing – Help students reach the right support quickly. CampusFlow AI is a full-stack, role-based enterprise SaaS student support platform that combines...",
-          "metrics": null,
-          "source": "github"
-        }
-      ],
+      "name": "serviceNow",
+      "url": "https://github.com/Ruchith4560/serviceNow",
+      "stack": [],
+      "description": null,
+      "highlights": [],
       "stars": 0,
       "source": "github"
     },
@@ -180,6 +168,27 @@
       "highlights": [
         {
           "text": "A semi-automatic AI agent that turns your GitHub and LinkedIn data into a validated master profile, generates tailored resumes, searches legal job feeds, scores match fitness, and pre-fills applications under explicit human review and approval. --- ## Architecture & Phased Roadmap | Phase |...",
+          "metrics": null,
+          "source": "github"
+        }
+      ],
+      "stars": 0,
+      "source": "github"
+    },
+    {
+      "name": "campusflow_ai",
+      "url": "https://github.com/Ruchith4560/campusflow_ai",
+      "stack": [
+        "CSS",
+        "Docker",
+        "HTML",
+        "JavaScript",
+        "Python"
+      ],
+      "description": "Tagline: \"Right Student. Right Support. Right Time.\" Built for ServiceNow Co-Innovation Day under the challenge track: Student Triage & Routing – Help students reach the right support quickly. CampusFlow AI is a full-stack, role-based enterprise SaaS student support platform that combines...",
+      "highlights": [
+        {
+          "text": "Tagline: \"Right Student. Right Support. Right Time.\" Built for ServiceNow Co-Innovation Day under the challenge track: Student Triage & Routing – Help students reach the right support quickly. CampusFlow AI is a full-stack, role-based enterprise SaaS student support platform that combines...",
           "metrics": null,
           "source": "github"
         }
@@ -547,5 +556,5 @@
   "certifications": [],
   "conflicts": [],
   "version": "1.1",
-  "last_updated": "2026-12-10T14:48:20.333861+00:00"
+  "last_updated": "2026-12-11T15:38:25.509978+00:00"
 }

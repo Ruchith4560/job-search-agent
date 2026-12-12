@@ -25,13 +25,13 @@
     {
       "name": "CSS",
       "category": "Languages",
-      "evidence": "Used in 11 GitHub repositories (ruchith_portfolio, campusflow_ai, SupplyChainIQ (+8 more)) with 32,448 bytes of code",
+      "evidence": "Used in 12 GitHub repositories (ruchith_portfolio, servicenow-prototype, campusflow_ai (+9 more)) with 33,064 bytes of code",
       "source": "github"
     },
     {
       "name": "HTML",
       "category": "Languages",
-      "evidence": "Used in 12 GitHub repositories (ruchith_portfolio, campusflow_ai, SupplyChainIQ (+9 more)) with 11,682 bytes of code",
+      "evidence": "Used in 13 GitHub repositories (ruchith_portfolio, servicenow-prototype, campusflow_ai (+10 more)) with 12,428 bytes of code",
       "source": "github"
     },
     {
@@ -43,13 +43,13 @@
     {
       "name": "JavaScript",
       "category": "Languages",
-      "evidence": "Used in 13 GitHub repositories (ruchith_portfolio, campusflow_ai, SupplyChainIQ (+10 more)) with 487,189 bytes of code",
+      "evidence": "Used in 14 GitHub repositories (ruchith_portfolio, servicenow-prototype, campusflow_ai (+11 more)) with 488,436 bytes of code",
       "source": "github"
     },
     {
       "name": "Python",
       "category": "Languages",
-      "evidence": "Used in 11 GitHub repositories (ruchith_portfolio, job-search-agent, campusflow_ai (+8 more)) with 2,268,771 bytes of code",
+      "evidence": "Used in 12 GitHub repositories (ruchith_portfolio, servicenow-prototype, job-search-agent (+9 more)) with 2,508,564 bytes of code",
       "source": "github"
     },
     {
@@ -61,7 +61,7 @@
     {
       "name": "TypeScript",
       "category": "Languages",
-      "evidence": "Used in 7 GitHub repositories (ruchith_portfolio, SupplyChainIQ, travel_expense_calculator (+4 more)) with 2,049,611 bytes of code",
+      "evidence": "Used in 8 GitHub repositories (ruchith_portfolio, servicenow-prototype, SupplyChainIQ (+5 more)) with 2,344,995 bytes of code",
       "source": "github"
     },
     {
@@ -147,11 +147,26 @@
       "source": "github"
     },
     {
-      "name": "serviceNow",
-      "url": "https://github.com/Ruchith4560/serviceNow",
-      "stack": [],
-      "description": null,
-      "highlights": [],
+      "name": "servicenow-prototype",
+      "url": "https://github.com/Ruchith4560/servicenow-prototype",
+      "stack": [
+        "CSS",
+        "FastAPI",
+        "HTML",
+        "JavaScript",
+        "Python",
+        "React",
+        "Tailwind CSS",
+        "TypeScript"
+      ],
+      "description": "> \"Every Student Concern. The Right Department. A Verified Resolution.\" CampusFlow AI is an enterprise, university-wide student triage, multi-department coordination, and evidence-verified resolution platform powered by FastAPI, LangGraph (4 specialized AI agents), ServiceNow, and React +...",
+      "highlights": [
+        {
+          "text": "> \"Every Student Concern. The Right Department. A Verified Resolution.\" CampusFlow AI is an enterprise, university-wide student triage, multi-department coordination, and evidence-verified resolution platform powered by FastAPI, LangGraph (4 specialized AI agents), ServiceNow, and React +...",
+          "metrics": null,
+          "source": "github"
+        }
+      ],
       "stars": 0,
       "source": "github"
     },
@@ -172,6 +187,15 @@
           "source": "github"
         }
       ],
+      "stars": 0,
+      "source": "github"
+    },
+    {
+      "name": "serviceNow",
+      "url": "https://github.com/Ruchith4560/serviceNow",
+      "stack": [],
+      "description": null,
+      "highlights": [],
       "stars": 0,
       "source": "github"
     },
@@ -556,5 +580,5 @@
   "certifications": [],
   "conflicts": [],
   "version": "1.1",
-  "last_updated": "2026-12-11T15:38:25.509978+00:00"
+  "last_updated": "2026-12-12T15:02:39.097370+00:00"
 }

@@ -196,21 +196,41 @@ class GenericAdapter(BasePortalAdapter):
             return False
         return False
 
+    @staticmethod
+    def _find_visible_submit_button(page: Any) -> Any:
+        """Return the last visible, non-auth application submit button, or None."""
+        auth_noise = re.compile(r"sign\s*in|log\s*in|login|register|subscribe|newsletter|search|btn_submit_auth", re.I)
+        candidates = []
+        for loc in (
+            page.get_by_role("button", name=re.compile(r"submit( application)?|send application|\bapply\b", re.I)),
+            page.locator("button[type=submit], input[type=submit]"),
+        ):
+            try:
+                for i in range(loc.count()):
+                    el = loc.nth(i)
+                    if not el.is_visible():
+                        continue
+                    el_id = (el.get_attribute("id") or "")
+                    el_cls = (el.get_attribute("class") or "")
+                    el_txt = (el.inner_text() if el.evaluate("e => e.tagName") != "INPUT" else (el.get_attribute("value") or "")) or ""
+                    if auth_noise.search(f"{el_id} {el_cls} {el_txt}"):
+                        continue
+                    candidates.append(el)
+            except Exception:
+                continue
+        return candidates[-1] if candidates else None
+
     def submit(self, page: Any) -> SubmissionResult:
         try:
-            btn = page.get_by_role("button", name=re.compile(r"submit( application)?|send application|apply", re.I))
-            if btn.count():
-                btn.last.click(force=True, timeout=8000)
-            else:
-                alt = page.locator("button[type=submit], input[type=submit]")
-                if alt.count():
-                    alt.last.click(force=True, timeout=8000)
-                else:
-                    return SubmissionResult(
-                        success=False,
-                        status="FAILED",
-                        error="Generic submit button not found",
-                    )
+            target_btn = self._find_visible_submit_button(page)
+            if target_btn is None:
+                return SubmissionResult(
+                    success=False,
+                    status="FAILED",
+                    error="Visible application submit button not found",
+                )
+
+            target_btn.click(force=True, timeout=8000)
 
             ok, conf_text = self.verify_confirmation(page, timeout=20)
             if ok:

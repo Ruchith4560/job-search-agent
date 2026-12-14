@@ -164,6 +164,7 @@ class GitHubIngester:
         include_forks: bool = False,
         limit: Optional[int] = None,
         summarize_readmes: bool = True,
+        metadata_only: bool = False,
     ) -> GitHubProfileData:
         """Fetch all public repositories for a given GitHub username.
 
@@ -172,6 +173,7 @@ class GitHubIngester:
             include_forks: Whether to include forked repositories. Defaults to False.
             limit: Maximum number of repositories to process. None for all.
             summarize_readmes: Whether to fetch and summarize repository README files.
+            metadata_only: When True, only read repo summary fields from user.get_repos() (1 API call total).
 
         Returns:
             GitHubProfileData containing validated repository items.
@@ -181,7 +183,7 @@ class GitHubIngester:
             user = self.gh.get_user(username)
             repos = user.get_repos(type="public", sort="pushed", direction="desc")
         except (RateLimitExceededException, RateLimitExceededExceedsMaxWait, GithubException) as e:
-            if isinstance(e, (RateLimitExceededException, RateLimitExceededExceedsMaxWait)) or (hasattr(e, "status") and e.status == 403):
+            if isinstance(e, (RateLimitExceededException, RateLimitExceededExceedsMaxWait)) or (hasattr(e, "status") and e.status in (403, 429)):
                 logger.warning(
                     "GitHub API rate limit reached before fetching repositories for user '%s'. "
                     "Tip: Add GITHUB_TOKEN in your .env file to enable 5,000 requests/hour.",
@@ -198,6 +200,7 @@ class GitHubIngester:
 
         ingested_repos: List[GitHubRepo] = []
         count = 0
+        rate_limited = False
 
         try:
             for repo in repos:
@@ -208,35 +211,46 @@ class GitHubIngester:
                     continue
 
                 count += 1
-                logger.info("[%d] Ingesting repository: %s", count, repo.name)
+                if not metadata_only:
+                    logger.info("[%d] Ingesting repository: %s", count, repo.name)
 
                 # Languages
                 languages = {}
-                try:
-                    raw_languages = repo.get_languages() or {}
-                    languages = {
-                        k: int(v)
-                        for k, v in raw_languages.items()
-                        if k.lower() != "url" and (isinstance(v, int) or (isinstance(v, str) and v.isdigit()))
-                    }
-                except RateLimitExceededException:
-                    logger.warning("Rate limit hit while fetching languages for %s", repo.name)
-                except Exception as e:
-                    logger.debug("Could not fetch languages for %s: %s", repo.name, e)
+                if not metadata_only and not rate_limited:
+                    try:
+                        raw_languages = repo.get_languages() or {}
+                        languages = {
+                            k: int(v)
+                            for k, v in raw_languages.items()
+                            if k.lower() != "url" and (isinstance(v, int) or (isinstance(v, str) and v.isdigit()))
+                        }
+                    except (RateLimitExceededException, RateLimitExceededExceedsMaxWait, GithubException) as e:
+                        if isinstance(e, (RateLimitExceededException, RateLimitExceededExceedsMaxWait)) or getattr(e, "status", None) in (403, 429):
+                            rate_limited = True
+                            logger.warning("Rate limit hit while fetching languages for %s; skipping remaining detail calls.", repo.name)
+                        else:
+                            logger.debug("Could not fetch languages for %s: %s", repo.name, e)
+                    except Exception as e:
+                        logger.debug("Could not fetch languages for %s: %s", repo.name, e)
 
                 # Topics
                 topics = []
-                try:
-                    topics = repo.get_topics()
-                except RateLimitExceededException:
-                    logger.warning("Rate limit hit while fetching topics for %s", repo.name)
-                except Exception as e:
-                    logger.debug("Could not fetch topics for %s: %s", repo.name, e)
+                if not metadata_only and not rate_limited:
+                    try:
+                        topics = repo.get_topics()
+                    except (RateLimitExceededException, RateLimitExceededExceedsMaxWait, GithubException) as e:
+                        if isinstance(e, (RateLimitExceededException, RateLimitExceededExceedsMaxWait)) or getattr(e, "status", None) in (403, 429):
+                            rate_limited = True
+                            logger.warning("Rate limit hit while fetching topics for %s; skipping remaining detail calls.", repo.name)
+                        else:
+                            logger.debug("Could not fetch topics for %s: %s", repo.name, e)
+                    except Exception as e:
+                        logger.debug("Could not fetch topics for %s: %s", repo.name, e)
 
                 # README and summary
                 readme_content = None
                 readme_summary = None
-                if summarize_readmes:
+                if summarize_readmes and not metadata_only and not rate_limited:
                     readme_content = self._fetch_readme(repo)
                     if readme_content:
                         readme_summary = self._summarize_readme(readme_content, repo.name)
@@ -265,7 +279,7 @@ class GitHubIngester:
                 )
                 ingested_repos.append(repo_data)
         except (RateLimitExceededException, RateLimitExceededExceedsMaxWait, GithubException) as e:
-            if isinstance(e, (RateLimitExceededException, RateLimitExceededExceedsMaxWait)) or (hasattr(e, "status") and e.status == 403):
+            if isinstance(e, (RateLimitExceededException, RateLimitExceededExceedsMaxWait)) or (hasattr(e, "status") and e.status in (403, 429)):
                 logger.warning(
                     "GitHub API rate limit exceeded. Saving the %d repositories fetched so far. "
                     "Tip: Set GITHUB_TOKEN in your .env file to get 5,000 requests per hour.",

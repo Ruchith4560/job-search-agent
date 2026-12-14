@@ -78,7 +78,8 @@ FOREIGN_LOCATION_PATTERNS = [
     r"\bunited\s+kingdom\b", r"\buk\b", r"\bengland\b", r"\bireland\b", r"\bgermany\b", r"\bfrance\b",
     r"\bspain\b", r"\bportugal\b", r"\bitaly\b", r"\bnetherlands\b", r"\bbelgium\b", r"\bswitzerland\b",
     r"\bpoland\b", r"\baustria\b", r"\bsweden\b", r"\bdenmark\b", r"\bnorway\b", r"\bfinland\b",
-    r"\baustralia\b", r"\bnew\s+zealand\b", r"\bjapan\b", r"\bkorea\b", r"\btaiwan\b",
+    r"\baustralia\b", r"\bnew\s+zealand\b", r"\bchina\b", r"\bhong\s*kong\b", r"\bbeijing\b", r"\bshanghai\b",
+    r"\bjapan\b", r"\btokyo\b", r"\bkorea\b", r"\bseoul\b", r"\btaiwan\b",
     r"\bphilippines\b", r"\bisrael\b", r"\bsingapore\b", r"\bmalaysia\b", r"\bvietnam\b", r"\bindonesia\b",
     r"\bthailand\b", r"\bpakistan\b", r"\bbangladesh\b", r"\bsri\s+lanka\b", r"\begypt\b", r"\bnigeria\b",
     r"\bmiddle\s+east\b", r"\buae\b", r"\bsaudi\s+arabia\b", r"\bamericas\b", r"\bhomeoffice\b", r"\(m/w/d\)",
@@ -140,6 +141,13 @@ def is_location_acceptable(job: Job, preferred_locations: List[str], allow_remot
         "mumbai", "delhi", "ncr", "noida", "gurgaon", "gurugram",
         "worldwide", "anywhere", "global", "remote india", "work from home",
     )
+
+    # Reject explicitly country-locked titles (e.g. "Full Stack Engineer (China)") even if location lists APAC+India
+    title_has_foreign = any(re.search(pat, title, re.I) for pat in FOREIGN_LOCATION_PATTERNS)
+    title_has_india_or_global = any(k in title for k in india_or_global_markers)
+    if title_has_foreign and not title_has_india_or_global:
+        return False
+
     has_india_or_global = any(k in loc_and_title for k in india_or_global_markers)
 
     # Reject country-locked foreign postings (e.g., Mexico, United States, Canada, Belgium, EMEA)

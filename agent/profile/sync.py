@@ -48,14 +48,20 @@ class ProfileSyncManager:
         linkedin_raw_json = Path(self.config.paths.linkedin_raw_file)
 
         existing_repos: Dict[str, str] = {}
+        existing_norm_names = set()
+        existing_urls = set()
         master_mtime = master_path.stat().st_mtime if master_path.is_file() else 0
 
+        import re as _re
         # Read existing repos from current master_profile.json
         if master_path.is_file():
             try:
                 prof = MasterProfile.model_validate_json(master_path.read_text(encoding="utf-8"))
                 for p in prof.projects:
                     existing_repos[p.name.lower()] = p.url or ""
+                    existing_norm_names.add(_re.sub(r"[^a-z0-9]", "", p.name.lower()))
+                    if p.url:
+                        existing_urls.add(p.url.rstrip("/").lower())
             except Exception as e:
                 logger.warning(f"Could not read master profile for comparison: {e}")
 
@@ -68,10 +74,13 @@ class ProfileSyncManager:
                 username=target_username,
                 limit=30,
                 summarize_readmes=False,
+                metadata_only=True,
             )
             for r in live_data.repos:
                 r_name = r.name.lower()
-                if r_name not in existing_repos:
+                r_norm = _re.sub(r"[^a-z0-9]", "", r_name)
+                r_url = (r.html_url or "").rstrip("/").lower()
+                if r_name not in existing_repos and r_norm not in existing_norm_names and (not r_url or r_url not in existing_urls):
                     new_repos.append(r.name)
                 else:
                     # Check if updated recently
@@ -138,8 +147,18 @@ class ProfileSyncManager:
             f"LinkedIn updated={check['linkedin_changed']}."
         )
 
-        # 1. Ingest GitHub
+        # 1. Ingest GitHub (preserving cached repo metadata if API hits rate limits)
         target_username = check["target_username"]
+        gh_file = Path(self.config.paths.github_raw_file)
+        cached_repos_by_name: Dict[str, Any] = {}
+        cached_gh_data: Optional[GitHubProfileData] = None
+        if gh_file.is_file():
+            try:
+                cached_gh_data = GitHubProfileData.model_validate_json(gh_file.read_text(encoding="utf-8"))
+                cached_repos_by_name = {r.name.lower(): r for r in cached_gh_data.repos}
+            except Exception:
+                pass
+
         gh_data: Optional[GitHubProfileData] = None
         try:
             gh_data = self.ingester.fetch_user_repos(
@@ -147,16 +166,30 @@ class ProfileSyncManager:
                 limit=30,
                 summarize_readmes=True,
             )
-            self.ingester.save_to_json(gh_data, self.config.paths.github_raw_file)
-            logger.info(f"Ingested {len(gh_data.repos)} repositories for {target_username}.")
+            if gh_data and gh_data.repos:
+                # Merge cached languages/topics/READMEs when rate-limiting truncated detail calls
+                for r in gh_data.repos:
+                    prev = cached_repos_by_name.get(r.name.lower())
+                    if prev:
+                        if not r.languages and prev.languages:
+                            r.languages = prev.languages
+                        if not r.topics and prev.topics:
+                            r.topics = prev.topics
+                        if not r.readme_summary and prev.readme_summary:
+                            r.readme_summary = prev.readme_summary
+                        if not r.raw_readme and prev.raw_readme:
+                            r.raw_readme = prev.raw_readme
+                        if not r.description and prev.description:
+                            r.description = prev.description
+                self.ingester.save_to_json(gh_data, self.config.paths.github_raw_file)
+                logger.info(f"Ingested {len(gh_data.repos)} repositories for {target_username}.")
+            elif cached_gh_data:
+                gh_data = cached_gh_data
+                logger.warning("GitHub API returned 0 repos (likely rate-limited); preserving cached github.json.")
         except Exception as e:
             logger.warning(f"GitHub ingestion issue: {e}. Falling back to cached github.json.")
-            gh_file = Path(self.config.paths.github_raw_file)
-            if gh_file.is_file():
-                try:
-                    gh_data = GitHubProfileData.model_validate_json(gh_file.read_text(encoding="utf-8"))
-                except Exception:
-                    pass
+            if cached_gh_data:
+                gh_data = cached_gh_data
 
         # 2. Ingest LinkedIn
         lk_data: Optional[LinkedInExportData] = None

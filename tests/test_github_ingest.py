@@ -128,3 +128,35 @@ def test_github_ingester_readme_404_handled() -> None:
         assert len(data.repos) == 1
         assert data.repos[0].readme_summary is None
         assert data.repos[0].raw_readme is None
+
+
+def test_github_ingester_metadata_only_skips_detail_calls() -> None:
+    mock_repo = MagicMock()
+    mock_repo.name = "fast-repo"
+    mock_repo.full_name = "testuser/fast-repo"
+    mock_repo.description = "Quick check"
+    mock_repo.html_url = "https://github.com/testuser/fast-repo"
+    mock_repo.stargazers_count = 1
+    mock_repo.forks_count = 0
+    mock_repo.language = "Python"
+    mock_repo.fork = False
+    mock_repo.archived = False
+    mock_repo.pushed_at = datetime.now(timezone.utc)
+    mock_repo.created_at = datetime.now(timezone.utc)
+    mock_repo.updated_at = datetime.now(timezone.utc)
+
+    mock_user = MagicMock()
+    mock_user.get_repos.return_value = [mock_repo]
+
+    with patch("agent.ingest.github.Github") as mock_gh_cls:
+        mock_gh = MagicMock()
+        mock_gh.get_user.return_value = mock_user
+        mock_gh_cls.return_value = mock_gh
+
+        ingester = GitHubIngester(token=None)
+        data = ingester.fetch_user_repos(username="testuser", summarize_readmes=False, metadata_only=True)
+
+        assert len(data.repos) == 1
+        mock_repo.get_languages.assert_not_called()
+        mock_repo.get_topics.assert_not_called()
+        mock_repo.get_readme.assert_not_called()

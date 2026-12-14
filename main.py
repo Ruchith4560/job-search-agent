@@ -1862,11 +1862,18 @@ def run_daily_pipeline(
             pass
 
         all_shortlisted = database.get_jobs(status="shortlisted", min_match_score=threshold, limit=30)
-        if not all_shortlisted:
-            all_shortlisted = database.get_jobs(status="shortlisted", limit=30)
+        all_tailored = database.get_jobs(status="tailored", min_match_score=threshold, limit=30)
+        seen_cand_ids = set()
+        candidate_jobs = []
+        for cand in all_shortlisted + all_tailored:
+            if cand.id not in seen_cand_ids:
+                seen_cand_ids.add(cand.id)
+                candidate_jobs.append(cand)
+        if not candidate_jobs:
+            candidate_jobs = database.get_jobs(status="shortlisted", limit=30)
 
         filtered_shortlisted = [
-            j for j in all_shortlisted
+            j for j in candidate_jobs
             if j.id not in handled_ids
             and "python.org/jobs/" not in (getattr(j, "url", "") or "").lower()
             and is_title_relevant(j.title, config.preferences.target_roles)
@@ -1882,15 +1889,29 @@ def run_daily_pipeline(
         eligible = sorted_shortlisted[:max_auto_apply]
 
         if eligible:
+            from agent.apply.pipeline import sanitize_slug, build_resume_filename
             tailor_pipeline = ApplicationTailorPipeline()
 
             for j in eligible:
                 console.print(f"\n[bold cyan]Completing application for: [white]{j.company}[/white] - {j.title} (Match: {j.match_score or 70:.0f}%)...[/bold cyan]")
 
-                # 1. Tailor application documents (Resume & Cover Letter)
+                # 1. Tailor application documents (reuse if already tailored on disk)
                 res_path = Path("data/output/resume.pdf")
                 cov_path = None
-                if master_prof:
+                existing_dir = Path("data/output") / f"{sanitize_slug(j.company) or 'company'}_{sanitize_slug(j.title) or 'role'}"
+                existing_named_pdf = existing_dir / build_resume_filename(candidate_name, j.title, j.company, ext="pdf")
+                existing_tailored_pdf = existing_dir / "tailored_resume.pdf"
+                existing_cov_pdf = existing_dir / "cover_letter.pdf"
+
+                if existing_named_pdf.is_file():
+                    res_path = existing_named_pdf
+                    if existing_cov_pdf.is_file():
+                        cov_path = existing_cov_pdf
+                elif existing_tailored_pdf.is_file():
+                    res_path = existing_tailored_pdf
+                    if existing_cov_pdf.is_file():
+                        cov_path = existing_cov_pdf
+                elif master_prof:
                     try:
                         res = tailor_pipeline.process_application(
                             profile=master_prof,

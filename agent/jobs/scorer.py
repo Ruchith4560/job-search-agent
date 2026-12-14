@@ -147,9 +147,12 @@ class JobScorer:
 
         # Foreign country-locked location penalty (defense in depth)
         from agent.jobs.filters import FOREIGN_LOCATION_PATTERNS
-        has_india_global = any(k in loc_and_title for k in ("india", "hyderabad", "bengaluru", "bangalore", "pune", "chennai", "worldwide", "anywhere", "global"))
+        india_global_keys = ("india", "hyderabad", "bengaluru", "bangalore", "pune", "chennai", "worldwide", "anywhere", "global")
+        title_foreign = any(re.search(pat, t_lower, re.I) for pat in FOREIGN_LOCATION_PATTERNS)
+        title_india_global = any(k in t_lower for k in india_global_keys)
+        has_india_global = any(k in loc_and_title for k in india_global_keys)
         has_foreign = any(re.search(pat, loc_and_title, re.I) for pat in FOREIGN_LOCATION_PATTERNS) or bool(re.search(r"\bus\b", (job.location or "").lower(), re.I))
-        if has_foreign and not has_india_global:
+        if (title_foreign and not title_india_global) or (has_foreign and not has_india_global):
             score = min(score, 35)
 
         # Cap score between 0 and 100

@@ -723,20 +723,28 @@ def click_submit(page) -> bool:
         page.evaluate("() => { const o = document.querySelector('.tw-opacity-75, [class*=\"backdrop\"], [class*=\"overlay\"]'); if (o) o.remove(); }")
     except Exception:
         pass
-    btn = page.get_by_role("button", name=_re.compile(r"submit( application)?|send application|apply", _re.I))
-    if btn.count():
+    auth_noise = _re.compile(r"sign\s*in|log\s*in|login|register|subscribe|newsletter|search|btn_submit_auth", _re.I)
+    for loc in (
+        page.get_by_role("button", name=_re.compile(r"submit( application)?|send application|\bapply\b", _re.I)),
+        page.locator("button[type=submit], input[type=submit]"),
+    ):
         try:
-            btn.last.click(force=True, timeout=8000)
-            return True
+            visible_btns = []
+            for i in range(loc.count()):
+                el = loc.nth(i)
+                if not el.is_visible():
+                    continue
+                el_id = el.get_attribute("id") or ""
+                el_cls = el.get_attribute("class") or ""
+                el_txt = (el.get_attribute("value") or el.inner_text() or "")
+                if auth_noise.search(f"{el_id} {el_cls} {el_txt}"):
+                    continue
+                visible_btns.append(el)
+            if visible_btns:
+                visible_btns[-1].click(force=True, timeout=8000)
+                return True
         except Exception as e:
             print(f"  [submit-click] Button click failed: {e}")
-    alt = page.locator("button[type=submit], input[type=submit]")
-    if alt.count():
-        try:
-            alt.last.click(force=True, timeout=8000)
-            return True
-        except Exception as e:
-            print(f"  [submit-click] Alt submit click failed: {e}")
     return False
 
 
@@ -1072,8 +1080,12 @@ def process(job: dict, submit: bool, headless: bool = True) -> str:
                         except Exception as e:
                             print(f"  [redirect-fail] Could not open destination portal {ext_url}: {e}")
 
-                # If STILL 0 fields filled, this is an informational listing, bulletin board, or requires manual apply
-                if len(filled) == 0:
+                # If STILL 0 fields filled (or only 1 non-resume field on an aggregator landing page), require manual apply
+                has_resume_fill = any(
+                    k in str(x).lower() for x in filled for k in ("resume", "cv", "file")
+                )
+                is_weak_aggregator = is_aggregator_url(page.url) and len(filled) <= 1 and not has_resume_fill
+                if len(filled) == 0 or is_weak_aggregator:
                     try:
                         mailto = page.evaluate(r"() => { const a = document.querySelector('a[href^=\"mailto:\"]'); return a ? a.href.replace('mailto:', '') : null; }")
                     except Exception:

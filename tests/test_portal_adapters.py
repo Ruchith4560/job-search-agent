@@ -117,3 +117,34 @@ def test_adapter_fill_remaining_fields_collects_unknown_and_uses_answers():
     assert "In which country do you currently work?*" in filled
     assert len(unknown) == 1
     assert unknown[0]["label"] == "Tell us your favorite distributed systems paper*"
+
+
+def test_generic_adapter_skips_hidden_and_auth_submit_buttons():
+    adapter = GenericAdapter()
+    page = MagicMock()
+
+    hidden_signin = MagicMock()
+    hidden_signin.is_visible.return_value = False
+
+    visible_signin = MagicMock()
+    visible_signin.is_visible.return_value = True
+    visible_signin.get_attribute.side_effect = lambda attr: {"id": "btn_submit_auth", "class": "", "value": "Sign In"}.get(attr, "")
+    visible_signin.evaluate.return_value = "BUTTON"
+    visible_signin.inner_text.return_value = "Sign In"
+
+    role_loc = MagicMock()
+    role_loc.count.return_value = 2
+    role_loc.nth.side_effect = [hidden_signin, visible_signin]
+
+    alt_loc = MagicMock()
+    alt_loc.count.return_value = 0
+
+    page.get_by_role.return_value = role_loc
+    page.locator.return_value = alt_loc
+
+    res = adapter.submit(page)
+    assert res.success is False
+    assert res.status == "FAILED"
+    assert "Visible application submit button not found" in (res.error or "")
+    hidden_signin.click.assert_not_called()
+    visible_signin.click.assert_not_called()

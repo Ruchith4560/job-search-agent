@@ -159,3 +159,18 @@ def test_apply_hard_filters_rejects_foreign_locked_and_non_tech() -> None:
     accepted_companies = {j.company for j in accepted}
     assert accepted_companies == {"GreedyGame", "Canonical"}
     assert len(rejected) == 5
+
+
+def test_apply_hard_filters_rejects_title_country_lock_despite_apac_location() -> None:
+    config = AppConfig()
+    j_china = Job.create(
+        title="Full Stack Engineer (China)",
+        company="RemotePeople",
+        url="https://himalayas.app/companies/remotepeople/jobs/full-stack-engineer-china",
+        source="himalayas",
+        location="Australia, China, India, Japan, Singapore",
+        is_remote=True,
+    )
+    accepted, rejected = apply_hard_filters([j_china], config)
+    assert len(accepted) == 0
+    assert len(rejected) == 1

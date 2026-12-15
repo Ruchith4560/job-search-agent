@@ -1,4 +1,5 @@
 -> Canonical | Linux Software Engineer - Ubuntu for Next-Gen Silicon (multiple roles and seniority levels)
   [adapter] Using 'generic' adapter for Canonical (https://jobicy.com/jobs/156997-linux-software-engineer-ubunt...)
   filled 1 fields, 0 unknown required
-  result: READY
+  [warn] Could not deliver email '[Job Agent] Please finish manually: Canonical - Linux Software Engineer - Ubuntu for Next-Gen Silicon (multiple roles and seniority levels)': Connection unexpectedly closed
+  result: NEEDS_MANUAL

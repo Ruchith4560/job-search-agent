@@ -4,9 +4,9 @@
 =================================================================
 
 Step 0: Checking GitHub (Ruchith4560) & LinkedIn for new projects...
-[19:48:08] INFO     GitHub client initialized with token authentication.        
+[11:54:16] INFO     GitHub client initialized with token authentication.        
            INFO     Fetching public repositories for user 'Ruchith4560'...      
-[19:48:09] INFO     Master profile is already up-to-date with GitHub and        
+           INFO     Master profile is already up-to-date with GitHub and        
                     LinkedIn.                                                   
            INFO     Resume successfully passed all verification checks against  
                     master profile.                                             
@@ -14,7 +14,7 @@ Step 0: Checking GitHub (Ruchith4560) & LinkedIn for new projects...
   Profile is up-to-date with GitHub & LinkedIn (Master Resume ATS: 100%).
 
 Step 0.5: Checking inbox for candidate replies & digest approvals...
-           INFO     IMAP check skipped: GMAIL_APP_PASSWORD is not set.          
+[11:54:17] INFO     IMAP check skipped: GMAIL_APP_PASSWORD is not set.          
 GMAIL_APP_PASSWORD not set
   No new candidate replies or approval emails found in inbox.
 
@@ -24,17 +24,18 @@ freshersworld, indian_portals, enterprise_careers, smartrecruiters, arbeitnow,
 jobicy, himalayas, python_org, greenhouse, lever...
            INFO     Executing fetcher for 'linkedin' (limit: 30)...             
            INFO     [linkedin] Fetching jobs from LinkedIn public search...     
-[19:48:10] INFO     [linkedin] Successfully retrieved 26 jobs.                  
-           INFO     [linkedin] Ingested 26 raw jobs.                            
+           WARNING  [linkedin] HTTP 429 for query SDE Intern                    
+[11:54:18] INFO     [linkedin] Successfully retrieved 17 jobs.                  
+           INFO     [linkedin] Ingested 17 raw jobs.                            
            INFO     Executing fetcher for 'internshala' (limit: 30)...          
            INFO     [internshala] Fetching student internships from             
                     Internshala...                                              
-[19:48:11] INFO     [internshala] Successfully retrieved 30 jobs.               
+[11:54:19] INFO     [internshala] Successfully retrieved 30 jobs.               
            INFO     [internshala] Ingested 30 raw jobs.                         
            INFO     Executing fetcher for 'unstop' (limit: 30)...               
            INFO     [unstop] Fetching student internships from Unstop...        
-[19:48:14] INFO     [unstop] Successfully retrieved 20 jobs.                    
-           INFO     [unstop] Ingested 20 raw jobs.                              
+[11:54:22] INFO     [unstop] Successfully retrieved 23 jobs.                    
+           INFO     [unstop] Ingested 23 raw jobs.                              
            INFO     Executing fetcher for 'freshersworld' (limit: 30)...        
            INFO     [freshersworld] Fetching fresher jobs from Freshersworld... 
            INFO     [freshersworld] Successfully retrieved 0 jobs.              
@@ -42,20 +43,20 @@ jobicy, himalayas, python_org, greenhouse, lever...
            INFO     Executing fetcher for 'indian_portals' (limit: 30)...       
            INFO     [indian_portals] Fetching jobs across Indian portals        
                     (Foundit, TimesJobs, WorkIndia, Apna, Hirist)...            
-[19:48:17] INFO     [indian_portals] Successfully retrieved 0 jobs.             
+[11:54:25] INFO     [indian_portals] Successfully retrieved 0 jobs.             
            INFO     [indian_portals] Ingested 0 raw jobs.                       
            INFO     Executing fetcher for 'enterprise_careers' (limit: 30)...   
            INFO     [enterprise_careers] Querying 68 official enterprise career 
                     pages...                                                    
-[19:48:23] INFO     [enterprise_careers] Successfully retrieved 30 jobs.        
+[11:54:38] INFO     [enterprise_careers] Successfully retrieved 30 jobs.        
            INFO     [enterprise_careers] Ingested 30 raw jobs.                  
            INFO     Executing fetcher for 'smartrecruiters' (limit: 30)...      
            INFO     [smartrecruiters] Fetching from 4 company career portals... 
-[19:48:24] INFO     [smartrecruiters] Successfully retrieved 24 jobs.           
+[11:54:39] INFO     [smartrecruiters] Successfully retrieved 24 jobs.           
            INFO     [smartrecruiters] Ingested 24 raw jobs.                     
            INFO     Executing fetcher for 'arbeitnow' (limit: 30)...            
            INFO     [arbeitnow] Fetching jobs from Arbeitnow API...             
-[19:48:25] INFO     [arbeitnow] Successfully retrieved 30 jobs.                 
+           INFO     [arbeitnow] Successfully retrieved 30 jobs.                 
            INFO     [arbeitnow] Ingested 30 raw jobs.                           
            INFO     Executing fetcher for 'jobicy' (limit: 30)...               
            INFO     [jobicy] Fetching jobs from Jobicy API...                   
@@ -71,25 +72,24 @@ jobicy, himalayas, python_org, greenhouse, lever...
            INFO     [python_org] Ingested 20 raw jobs.                          
            INFO     Executing fetcher for 'greenhouse' (limit: 30)...           
            INFO     [greenhouse] Fetching jobs for company 'canonical'...       
-[19:48:26] INFO     [greenhouse] Successfully retrieved 30 jobs.                
+[11:54:40] INFO     [greenhouse] Successfully retrieved 30 jobs.                
            INFO     [greenhouse] Ingested 30 raw jobs.                          
            INFO     Executing fetcher for 'lever' (limit: 30)...                
            INFO     [lever] Fetching jobs for company 'palantir'...             
-[19:48:29] INFO     [lever] Successfully retrieved 30 jobs.                     
+[11:54:41] INFO     [lever] Successfully retrieved 30 jobs.                     
            INFO     [lever] Ingested 30 raw jobs.                               
-           INFO     Deduplicated 290 raw jobs down to 272 unique postings.      
-           INFO     Hard filtering: 46 accepted, 226 rejected out of 272 jobs.  
-           INFO     Database sync complete: 12 newly inserted, 34 updated. Total
-                    active: 815                                                 
-          Discovered Opportunities (Accepted: 46 | Filtered Out: 226)           
+           INFO     Deduplicated 284 raw jobs down to 267 unique postings.      
+           INFO     Hard filtering: 43 accepted, 224 rejected out of 267 jobs.  
+           INFO     Database sync complete: 10 newly inserted, 33 updated. Total
+                    active: 825                                                 
+          Discovered Opportunities (Accepted: 43 | Filtered Out: 224)           
 ┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
 ┃ Title         ┃ Company       ┃ Location      ┃ Source      ┃ URL            ┃
 ┡━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
-│ Software      │ Spectlab |    │ Pune          │ linkedin    │ https://in.li… │
-│ Developer     │ PET-CT,       │ District,     │             │                │
-│ Intern - FDE  │ Nuclear       │ Maharas...    │             │                │
-│               │ Medicine      │               │             │                │
-│               │ &amp; MRI     │               │             │                │
+│ Software      │ DivyaSree     │ Bengaluru,    │ linkedin    │ https://in.li… │
+│ Engineering   │ Developers    │ Karnataka,    │             │                │
+│ Intern –      │               │ ...           │             │                │
+│ Mo...         │               │               │             │                │
 │ Full Stack    │ Monsoonfish   │ Pune          │ linkedin    │ https://in.li… │
 │ Development   │ Inc. UX &amp; │ Division,     │             │                │
 │ Intern (A...  │ UI Design     │ Maharas...    │             │                │
@@ -98,31 +98,17 @@ jobicy, himalayas, python_org, greenhouse, lever...
 │ Development   │ Software      │ Division,     │             │                │
 │ Internship    │ Solutions     │ Maharas...    │             │                │
 │ ...           │ Pvt. Ltd.     │               │             │                │
+│ Full Stack    │ Think41       │ Bengaluru,    │ linkedin    │ https://in.li… │
+│ Development   │               │ Karnataka,    │             │                │
+│ Internshi...  │               │ ...           │             │                │
+│ Software      │ GE Vernova    │ Chennai,      │ linkedin    │ https://in.li… │
+│ Intern        │               │ Tamil Nadu,   │             │                │
+│               │               │ I...          │             │                │
 │ Software      │ Weekday (YC   │ Bengaluru,    │ linkedin    │ https://in.li… │
 │ Engineer      │ W21)          │ Karnataka,    │             │                │
 │ Intern        │               │ ...           │             │                │
-│ Software      │ Park Place    │ Hyderabad,    │ linkedin    │ https://in.li… │
-│ Development   │ Technologies  │ Telangana,    │             │                │
-│ Intern        │               │ ...           │             │                │
-│ SDE I Intern, │ Amazon        │ Hyderabad,    │ linkedin    │ https://in.li… │
-│ Amazon        │               │ Telangana,    │             │                │
-│ University    │               │ ...           │             │                │
-│ ...           │               │               │             │                │
-│ Interim       │ Qualcomm      │ Greater       │ linkedin    │ https://in.li… │
-│ Engineering   │               │ Hyderabad     │             │                │
-│ Intern_2027_… │               │ Area          │             │                │
-│ Software      │ Google        │ Hyderabad,    │ linkedin    │ https://in.li… │
-│ Engineering   │               │ Telangana,    │             │                │
-│ PhD           │               │ ...           │             │                │
-│ Intern,...    │               │               │             │                │
-│ Software      │ Bank of       │ Hyderabad,    │ linkedin    │ https://in.li… │
-│ Engineer      │ America       │ Telangana,    │             │                │
-│               │               │ ...           │             │                │
-│ Associate     │ Qualcomm      │ Greater       │ linkedin    │ https://in.li… │
-│ Engineer      │               │ Hyderabad     │             │                │
-│               │               │ Area          │             │                │
-│ Work From     │ Talentgrid    │ Remote / Work │ internshala │ https://inter… │
-│ Home Software │ Limited       │ From Home     │             │                │
+│ Work From     │ Nayepankh     │ Remote / Work │ internshala │ https://inter… │
+│ Home Software │ Foundation    │ From Home     │             │                │
 │ Developm...   │               │               │             │                │
 │ Work From     │ Oblytech      │ Remote / Work │ internshala │ https://inter… │
 │ Home Software │ India Private │ From Home     │             │                │
@@ -130,15 +116,15 @@ jobicy, himalayas, python_org, greenhouse, lever...
 │ Work From     │ Ndfm Business │ Remote / Work │ internshala │ https://inter… │
 │ Home Software │ World Pvt Ltd │ From Home     │             │                │
 │ Developm...   │               │               │             │                │
-│ Work From     │ Hope Behind   │ Remote / Work │ internshala │ https://inter… │
-│ Home Software │ Tails         │ From Home     │             │                │
-│ Developm...   │ Foundation    │               │             │                │
+│ Work From     │ Talentgrid    │ Remote / Work │ internshala │ https://inter… │
+│ Home Software │ Limited       │ From Home     │             │                │
+│ Developm...   │               │               │             │                │
 │ Work From     │ Women First   │ Remote / Work │ internshala │ https://inter… │
 │ Home Software │ India         │ From Home     │             │                │
 │ Developm...   │ Foundation    │               │             │                │
-│ Work From     │ Nayepankh     │ Remote / Work │ internshala │ https://inter… │
-│ Home Software │ Foundation    │ From Home     │             │                │
-│ Developm...   │               │               │             │                │
+│ Work From     │ Hope Behind   │ Remote / Work │ internshala │ https://inter… │
+│ Home Software │ Tails         │ From Home     │             │                │
+│ Developm...   │ Foundation    │               │             │                │
 │ Work From     │ Pledge India  │ Remote / Work │ internshala │ https://inter… │
 │ Home Part     │ Foundation    │ From Home     │             │                │
 │ Time          │               │               │             │                │
@@ -146,23 +132,36 @@ jobicy, himalayas, python_org, greenhouse, lever...
 │ Work From     │ Inamigos      │ Remote / Work │ internshala │ https://inter… │
 │ Home Ai Web   │ Foundation    │ From Home     │             │                │
 │ Developmen... │               │               │             │                │
+│ Work From     │ Basti Ki      │ Remote / Work │ internshala │ https://inter… │
+│ Home Java     │ Pathshala     │ From Home     │             │                │
+│ Development   │ Foundation    │               │             │                │
+│ ...           │               │               │             │                │
+│ Work From     │ Hope Behind   │ Remote / Work │ internshala │ https://inter… │
+│ Home Python   │ Tails         │ From Home     │             │                │
+│ Developmen... │ Foundation    │               │             │                │
+│ Work From     │ Hope Behind   │ Remote / Work │ internshala │ https://inter… │
+│ Home Backend  │ Tails         │ From Home     │             │                │
+│ Developme...  │ Foundation    │               │             │                │
+│ Work From     │ Nayepankh     │ Remote / Work │ internshala │ https://inter… │
+│ Home Python   │ Foundation    │ From Home     │             │                │
+│ Developmen... │               │               │             │                │
+│ Work From     │ Qubixo        │ Remote / Work │ internshala │ https://inter… │
+│ Home Java     │               │ From Home     │             │                │
+│ Development   │               │               │             │                │
+│ ...           │               │               │             │                │
 │ Work From     │ Qubixo        │ Remote / Work │ internshala │ https://inter… │
 │ Home Python   │               │ From Home     │             │                │
 │ Developmen... │               │               │             │                │
-│ Work From     │ Activeloc     │ Remote / Work │ internshala │ https://inter… │
-│ Home Ai       │               │ From Home     │             │                │
-│ Workflow      │               │               │             │                │
-│ Autom...      │               │               │             │                │
 └───────────────┴───────────────┴───────────────┴─────────────┴────────────────┘
-... and 26 more jobs displayed
+... and 23 more jobs displayed
 
-Sync Summary: 12 new jobs inserted, 34 updated. Total active in SQLite 
-(data/tracker.db): 815.
+Sync Summary: 10 new jobs inserted, 33 updated. Total active in SQLite 
+(data/tracker.db): 825.
 
 Step 2/5: Scoring opportunities against student profile (Threshold 70+)...
-Matching 367 jobs against profile for Ruchith Macha (Shortlist: top 120 by 
+Matching 376 jobs against profile for Ruchith Macha (Shortlist: top 120 by 
 vector similarity | Threshold: 70/100)...
-           INFO     Vector shortlisting complete: evaluated 367 jobs, selected  
+           INFO     Vector shortlisting complete: evaluated 376 jobs, selected  
                     top 120 (score range: 0.06 - 0.02)                          
            INFO     Updated 1 qualified jobs to 'shortlisted' status in         
                     database.                                                   
@@ -173,10 +172,9 @@ vector similarity | Threshold: 70/100)...
 ┃      ┃        ┃            ┃            ┃ Matched   ┃            ┃           ┃
 ┃ Rank ┃  Score ┃ Job Title  ┃ Company    ┃ Skills    ┃ Skill Gaps ┃ Recommen… ┃
 ┡━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━┩
-│   #1 │ 88/100 │ Software   │ Arista     │ C++,      │ None       │ Strong    │
-│      │        │ Engineer - │ Networks   │ Communic… │            │ Match     │
-│      │        │ Platform T │            │ Engineer… │            │           │
-│      │        │            │            │ Git       │            │           │
+│   #1 │ 72/100 │ Software   │ DivyaSree  │ Engineer… │ None       │ Good      │
+│      │        │ Engineeri… │ Developers │           │            │ Match     │
+│      │        │ Intern –   │            │           │            │           │
 └──────┴────────┴────────────┴────────────┴───────────┴────────────┴───────────┘
 
 Matching Summary: 1 jobs met the 70+ score threshold and were marked as 
@@ -184,42 +182,7 @@ Matching Summary: 1 jobs met the 70+ score threshold and were marked as
 
 Step 3/5: Generating daily HTML email digest and attaching tailored resumes...
 Preparing HTML email digest for 10 qualified jobs (Threshold: 70+)...
-  Auto-tailoring resume for #1: Arista Networks - Software Engineer - Platform 
-Team  - C++ on Linux - Fully remote...
-           INFO     Preparing tailored application packet in:                   
-                    data/output/arista_networks_software_engineer_platform_team_
-                    c_on_lin                                                    
-           INFO     Resume successfully passed all verification checks against  
-                    master profile.                                             
-           INFO     Tailored resume generated for Arista Networks - Software    
-                    Engineer - Platform Team  - C++ on Linux - Fully remote (ATS
-                    Score: 97%, 10 matched skills).                             
-           INFO     Saved PDF resume to                                         
-                    data/output/arista_networks_software_engineer_platform_team_
-                    c_on_lin/RuchithMacha_SoftwareEngineerPlatformTeamCOnLinuxFu
-                    llyRemote_AristaNetworks.pdf                                
-           INFO     Saved PDF resume to                                         
-                    data/output/arista_networks_software_engineer_platform_team_
-                    c_on_lin/tailored_resume.pdf                                
-           INFO     Saved DOCX resume to                                        
-                    data/output/arista_networks_software_engineer_platform_team_
-                    c_on_lin/RuchithMacha_SoftwareEngineerPlatformTeamCOnLinuxFu
-                    llyRemote_AristaNetworks.docx                               
-[19:48:30] INFO     Saved DOCX resume to                                        
-                    data/output/arista_networks_software_engineer_platform_team_
-                    c_on_lin/tailored_resume.docx                               
-           INFO     Cover letter PDF saved to:                                  
-                    data/output/arista_networks_software_engineer_platform_team_
-                    c_on_lin/cover_letter.pdf                                   
-           INFO     Cover letter DOCX saved to:                                 
-                    data/output/arista_networks_software_engineer_platform_team_
-                    c_on_lin/cover_letter.docx                                  
-           INFO     Cover letter TXT saved to:                                  
-                    data/output/arista_networks_software_engineer_platform_team_
-                    c_on_lin/cover_letter.txt                                   
-           INFO     Updated status for job 84f972dc72a4f48c to 'tailored' with  
-                    ATS score 97%.                                              
-  Auto-tailoring resume for #2: HFT Architecture - Machine Learning Engineer...
+  Auto-tailoring resume for #1: HFT Architecture - Machine Learning Engineer...
            INFO     Preparing tailored application packet in:                   
                     data/output/hft_architecture_machine_learning_engineer      
            INFO     Resume successfully passed all verification checks against  
@@ -249,7 +212,7 @@ Team  - C++ on Linux - Fully remote...
                     _letter.txt                                                 
            INFO     Updated status for job 613f25dde63f9656 to 'tailored' with  
                     ATS score 100%.                                             
-  Auto-tailoring resume for #3: Canonical - Cloud Field Engineer...
+  Auto-tailoring resume for #2: Canonical - Cloud Field Engineer...
            INFO     Preparing tailored application packet in:                   
                     data/output/canonical_cloud_field_engineer                  
            INFO     Resume successfully passed all verification checks against  
@@ -276,6 +239,41 @@ Team  - C++ on Linux - Fully remote...
                     data/output/canonical_cloud_field_engineer/cover_letter.txt 
            INFO     Updated status for job 08cbd7656aa77e32 to 'tailored' with  
                     ATS score 85%.                                              
+  Auto-tailoring resume for #3: DivyaSree Developers - Software Engineering 
+Intern – Mobile, Backend &amp; Forward Deployed (FDE)...
+           INFO     Preparing tailored application packet in:                   
+                    data/output/divyasree_developers_software_engineering_intern
+                    _mobile_backe                                               
+           INFO     Resume successfully passed all verification checks against  
+                    master profile.                                             
+           INFO     Tailored resume generated for DivyaSree Developers -        
+                    Software Engineering Intern – Mobile, Backend &amp; Forward 
+                    Deployed (FDE) (ATS Score: 100%, 2 matched skills).         
+           INFO     Saved PDF resume to                                         
+                    data/output/divyasree_developers_software_engineering_intern
+                    _mobile_backe/RuchithMacha_SoftwareEngineeringInternMobileBa
+                    ckendAmpForwardDeployedFde_DivyasreeDevelopers.pdf          
+           INFO     Saved PDF resume to                                         
+                    data/output/divyasree_developers_software_engineering_intern
+                    _mobile_backe/tailored_resume.pdf                           
+           INFO     Saved DOCX resume to                                        
+                    data/output/divyasree_developers_software_engineering_intern
+                    _mobile_backe/RuchithMacha_SoftwareEngineeringInternMobileBa
+                    ckendAmpForwardDeployedFde_DivyasreeDevelopers.docx         
+           INFO     Saved DOCX resume to                                        
+                    data/output/divyasree_developers_software_engineering_intern
+                    _mobile_backe/tailored_resume.docx                          
+           INFO     Cover letter PDF saved to:                                  
+                    data/output/divyasree_developers_software_engineering_intern
+                    _mobile_backe/cover_letter.pdf                              
+           INFO     Cover letter DOCX saved to:                                 
+                    data/output/divyasree_developers_software_engineering_intern
+                    _mobile_backe/cover_letter.docx                             
+           INFO     Cover letter TXT saved to:                                  
+                    data/output/divyasree_developers_software_engineering_intern
+                    _mobile_backe/cover_letter.txt                              
+           INFO     Updated status for job d779cd8177efda25 to 'tailored' with  
+                    ATS score 100%.                                             
   Auto-tailoring resume for #4: Lashvae AI - Full Stack Developer Intern...
            INFO     Preparing tailored application packet in:                   
                     data/output/lashvae_ai_full_stack_developer_intern          
@@ -313,7 +311,7 @@ Internship...
                     ernship                                                     
            INFO     Resume successfully passed all verification checks against  
                     master profile.                                             
-           INFO     Tailored resume generated for Dxtrlab Private Limited - Full
+[11:54:42] INFO     Tailored resume generated for Dxtrlab Private Limited - Full
                     Stack Developer Internship (ATS Score: 100%, 1 matched      
                     skills).                                                    
            INFO     Saved PDF resume to                                         
@@ -451,7 +449,7 @@ Internship...
            INFO     Tailored resume generated for Digitals AI - Generative AI   
                     Engineer - Freshers 2026/27 (Computer Science or AI Only)   
                     (ATS Score: 100%, 2 matched skills).                        
-[19:48:31] INFO     Saved PDF resume to                                         
+           INFO     Saved PDF resume to                                         
                     data/output/digitals_ai_generative_ai_engineer_freshers_2026
                     _27_/RuchithMacha_GenerativeAiEngineerFreshers202627Computer
                     ScienceOrAiOnly_DigitalsAi.pdf                              
@@ -524,14 +522,14 @@ Step 4/5: Generating tracker digest and readying application queue...
            INFO     Daily digest report saved to: data/daily_digest.md          
 
 
-              Daily Job Search Digest - Tuesday, December 15, 2026              
+             Daily Job Search Digest - Wednesday, December 16, 2026             
 
 Candidate: Ruchith Macha                                                        
 
 [PIPELINE] Pipeline Overview                                                    
 
- • Total Opportunities Tracked: 815                                             
- • In Progress (Shortlisted/Tailored): 39                                       
+ • Total Opportunities Tracked: 825                                             
+ • In Progress (Shortlisted/Tailored): 38                                       
  • Submitted Applications: 1                                                    
  • Active Interviews/Offers: 0                                                  
 
@@ -545,14 +543,10 @@ Tailored & Ready for Pre-fill / Review:
    main.py prefill 9d4e6554                                                     
  • Adanos Software GmbH - Backend Engineer, Data Pipelines (965e88bd) -> Run    
    python main.py prefill 965e88bd                                              
- • Arista Networks - Software Engineer - Platform Team  - C++ on Linux - Fully  
-   remote (84f972dc) -> Run python main.py prefill 84f972dc                     
  • HFT Architecture - Machine Learning Engineer (613f25dd) -> Run python main.py
    prefill 613f25dd                                                             
  • Canonical - Cloud Field Engineer (08cbd765) -> Run python main.py prefill    
    08cbd765                                                                     
- • Tark Innovation Private Limited - Java Full Stack Developer – Fresher        
-   (b9b42903) -> Run python main.py prefill b9b42903                            
  • Codeatrix - Java Developer Internship (70725f55) -> Run python main.py       
    prefill 70725f55                                                             
  • techolution - Python AI Intern (483811cf) -> Run python main.py prefill      
@@ -561,6 +555,10 @@ Tailored & Ready for Pre-fill / Review:
    main.py prefill 8a9dcd4e                                                     
  • Mintoak  Innovation Pvt Ltd - Python Internship (34250d4a) -> Run python     
    main.py prefill 34250d4a                                                     
+ • OmInformatics - PHP and Python Software Development Internship (298488a0) -> 
+   Run python main.py prefill 298488a0                                          
+ • Zexovo - Java Full Stack Developer Intern | Immediate Joiners (11faafb3) ->  
+   Run python main.py prefill 11faafb3                                          
 
 [APPLICATIONS] Active Submitted Applications                                    
 
@@ -572,64 +570,80 @@ Step 5/5: Executing autonomous job application process (Target: top 2
 positions)...
 No applications pending in queue (0 in APPROVED or READY state).
 
-Completing application for: Arista Networks - Software Engineer - Platform Team 
-- C++ on Linux - Fully remote (Match: 88%)...
-  Executing automated browser application on Arista Networks's official 
-portal...
-  [adapter] Using 'generic' adapter for Arista Networks (https://himalayas.app/companies/arista-networks/jobs/softwar...)
-  filled 0 fields, 0 unknown required
-  [manual] Arista Networks: No application form fields detected on listing page (manual apply or external link required)
-  [NEEDS MANUAL] Arista Networks requires manual candidate action (login wall / 
-CAPTCHA). Direct portal link: 
-https://himalayas.app/companies/arista-networks/jobs/software-engineer-platform-
-team-c-on-linux-fully-remote?utm_source=api
-
-Completing application for: Tark Innovation Private Limited - Java Full Stack 
-Developer – Fresher (Match: 74%)...
-[19:48:34] INFO     Preparing tailored application packet in:                   
-                    data/output/tark_innovation_private_limited_java_full_stack_
-                    developer_fresher                                           
+Completing application for: Codeatrix - Java Developer Internship (Match: 
+74%)...
+           INFO     Preparing tailored application packet in:                   
+                    data/output/codeatrix_java_developer_internship             
            INFO     Resume successfully passed all verification checks against  
                     master profile.                                             
-           INFO     Tailored resume generated for Tark Innovation Private       
-                    Limited - Java Full Stack Developer – Fresher (ATS Score:   
-                    100%, 4 matched skills).                                    
+           INFO     Tailored resume generated for Codeatrix - Java Developer    
+                    Internship (ATS Score: 100%, 5 matched skills).             
            INFO     Saved PDF resume to                                         
-                    data/output/tark_innovation_private_limited_java_full_stack_
-                    developer_fresher/RuchithMacha_JavaFullStackDeveloperFresher
-                    _TarkInnovationPrivateLimited.pdf                           
+                    data/output/codeatrix_java_developer_internship/RuchithMacha
+                    _JavaDeveloperInternship_Codeatrix.pdf                      
            INFO     Saved PDF resume to                                         
-                    data/output/tark_innovation_private_limited_java_full_stack_
-                    developer_fresher/tailored_resume.pdf                       
+                    data/output/codeatrix_java_developer_internship/tailored_res
+                    ume.pdf                                                     
            INFO     Saved DOCX resume to                                        
-                    data/output/tark_innovation_private_limited_java_full_stack_
-                    developer_fresher/RuchithMacha_JavaFullStackDeveloperFresher
-                    _TarkInnovationPrivateLimited.docx                          
+                    data/output/codeatrix_java_developer_internship/RuchithMacha
+                    _JavaDeveloperInternship_Codeatrix.docx                     
            INFO     Saved DOCX resume to                                        
-                    data/output/tark_innovation_private_limited_java_full_stack_
-                    developer_fresher/tailored_resume.docx                      
+                    data/output/codeatrix_java_developer_internship/tailored_res
+                    ume.docx                                                    
            INFO     Cover letter PDF saved to:                                  
-                    data/output/tark_innovation_private_limited_java_full_stack_
-                    developer_fresher/cover_letter.pdf                          
+                    data/output/codeatrix_java_developer_internship/cover_letter
+                    .pdf                                                        
            INFO     Cover letter DOCX saved to:                                 
-                    data/output/tark_innovation_private_limited_java_full_stack_
-                    developer_fresher/cover_letter.docx                         
+                    data/output/codeatrix_java_developer_internship/cover_letter
+                    .docx                                                       
            INFO     Cover letter TXT saved to:                                  
-                    data/output/tark_innovation_private_limited_java_full_stack_
-                    developer_fresher/cover_letter.txt                          
-[19:48:35] INFO     Updated status for job b9b4290324cb9c06 to 'tailored' with  
+                    data/output/codeatrix_java_developer_internship/cover_letter
+                    .txt                                                        
+           INFO     Updated status for job 70725f552c7a3d67 to 'tailored' with  
                     ATS score 100%.                                             
-  Tailored ATS resume (>85%) and cover letter generated for Tark Innovation 
-Private Limited.
-  Executing automated browser application on Tark Innovation Private Limited's 
-official portal...
-  [adapter] Using 'generic' adapter for Tark Innovation Private Limited (https://www.linkedin.com/...)
+  Tailored ATS resume (>85%) and cover letter generated for Codeatrix.
+  Executing automated browser application on Codeatrix's official portal...
+  [adapter] Using 'generic' adapter for Codeatrix (https://unstop.com/internships/java-developer-internship-cod...)
   filled 0 fields, 0 unknown required
-  [manual] Tark Innovation Private Limited: No application form fields detected on listing page (manual apply or external link required)
-  [NEEDS MANUAL] Tark Innovation Private Limited requires manual candidate 
-action (login wall / CAPTCHA). Direct portal link: 
-https://in.linkedin.com/jobs/view/java-full-stack-developer-%E2%80%93-fresher-at
--tark-innovation-private-limited-4501588560
+  [manual] Codeatrix: No application form fields detected on listing page (manual apply or external link required)
+  [NEEDS MANUAL] Codeatrix requires manual candidate action (login wall / 
+CAPTCHA). Direct portal link: 
+https://unstop.com/internships/java-developer-internship-codeatrix-1854015
+
+Completing application for: techolution - Python AI Intern (Match: 74%)...
+[11:54:46] INFO     Preparing tailored application packet in:                   
+                    data/output/techolution_python_ai_intern                    
+           INFO     Resume successfully passed all verification checks against  
+                    master profile.                                             
+           INFO     Tailored resume generated for techolution - Python AI Intern
+                    (ATS Score: 100%, 3 matched skills).                        
+           INFO     Saved PDF resume to                                         
+                    data/output/techolution_python_ai_intern/RuchithMacha_Python
+                    AiIntern_Techolution.pdf                                    
+           INFO     Saved PDF resume to                                         
+                    data/output/techolution_python_ai_intern/tailored_resume.pdf
+           INFO     Saved DOCX resume to                                        
+                    data/output/techolution_python_ai_intern/RuchithMacha_Python
+                    AiIntern_Techolution.docx                                   
+[11:54:47] INFO     Saved DOCX resume to                                        
+                    data/output/techolution_python_ai_intern/tailored_resume.doc
+                    x                                                           
+           INFO     Cover letter PDF saved to:                                  
+                    data/output/techolution_python_ai_intern/cover_letter.pdf   
+           INFO     Cover letter DOCX saved to:                                 
+                    data/output/techolution_python_ai_intern/cover_letter.docx  
+           INFO     Cover letter TXT saved to:                                  
+                    data/output/techolution_python_ai_intern/cover_letter.txt   
+           INFO     Updated status for job 483811cf52482494 to 'tailored' with  
+                    ATS score 100%.                                             
+  Tailored ATS resume (>85%) and cover letter generated for techolution.
+  Executing automated browser application on techolution's official portal...
+  [adapter] Using 'generic' adapter for techolution (https://in.linkedin.com/jobs/view/python-ai-intern-at-techol...)
+  filled 0 fields, 0 unknown required
+  [manual] techolution: No application form fields detected on listing page (manual apply or external link required)
+  [NEEDS MANUAL] techolution requires manual candidate action (login wall / 
+CAPTCHA). Direct portal link: 
+https://in.linkedin.com/jobs/view/python-ai-intern-at-techolution-4497306008
 
 Daily routine complete! Check your email inbox for daily digest and application 
 confirmations.

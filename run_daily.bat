@@ -7,6 +7,9 @@ echo   (Fetches, Scores, Tailors, Sends Email Digest, and Prepares Confirmations
 echo =================================================================
 cd /d "%~dp0"
 
+set PYTHONUTF8=1
+set PYTHONIOENCODING=utf-8:replace
+
 if not exist "data\output" mkdir "data\output"
 set LOG_FILE=data\output\daily_run.log
 

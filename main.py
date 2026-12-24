@@ -4,9 +4,20 @@ import json
 import logging
 import os
 import re
+import sqlite3
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Optional
+
+# Ensure UTF-8 stdout/stderr on Windows so emojis in job listings never crash Rich/print under cp1252
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
 from dotenv import load_dotenv
 from rich.console import Console
 from rich.logging import RichHandler
@@ -1603,6 +1614,22 @@ def login_session_command(
     login_session(target=target.lower())
 
 
+def _get_waiting_apply_state_rows(db_path: Path) -> list[dict]:
+    """Return all WAITING_ANSWER rows from apply_state if present."""
+    if not db_path.is_file():
+        return []
+    try:
+        with sqlite3.connect(db_path) as conn:
+            conn.row_factory = sqlite3.Row
+            rows = conn.execute(
+                "SELECT job_id, company, role, url, token, pending, updated_at "
+                "FROM apply_state WHERE state='WAITING_ANSWER' ORDER BY updated_at DESC"
+            ).fetchall()
+            return [dict(r) for r in rows]
+    except Exception:
+        return []
+
+
 @app.command("check-replies")
 def check_replies_command(
     db: str = typer.Option("data/tracker.db", "--db", "-d", help="Path to tracker.db"),
@@ -1627,7 +1654,11 @@ def check_replies_command(
     if auto_updated:
         console.print(f"\n[bold green][SUCCESS] Marked {auto_updated} WAITING_ANSWER application(s) READY from inbox replies![/bold green]")
     if not processed and not auto_updated:
-        console.print("[dim]No new question inquiries waiting in inbox.[/dim]\n")
+        still_waiting = len(_get_waiting_apply_state_rows(target_db))
+        if still_waiting:
+            console.print(f"[dim]No new inquiry replies matched in inbox ({still_waiting} WAITING_ANSWER application(s) still awaiting your email reply; run 'python main.py inquiries').[/dim]\n")
+        else:
+            console.print("[dim]No new question inquiries waiting in inbox.[/dim]\n")
 
     approved = check_digest_approval_replies()
     if approved:
@@ -1637,14 +1668,17 @@ def check_replies_command(
 
 
 @app.command("inquiries")
-def list_inquiries_command() -> None:
+def list_inquiries_command(
+    db: str = typer.Option("data/tracker.db", "--db", "-d", help="Path to tracker.db"),
+) -> None:
     """List all job applications paused waiting for candidate information."""
     from agent.apply.inquiries import PendingInquiryManager
 
     mgr = PendingInquiryManager()
     pending = mgr.get_pending()
+    apply_waiting = _get_waiting_apply_state_rows(Path(db))
 
-    if not pending:
+    if not pending and not apply_waiting:
         console.print("\n[green]No job applications are currently waiting for additional information.[/green]\n")
         return
 
@@ -1655,7 +1689,9 @@ def list_inquiries_command() -> None:
     table.add_column("Questions Needed", style="yellow")
     table.add_column("Portal URL", style="blue")
 
+    seen_ids = set()
     for inq in pending:
+        seen_ids.add(inq.job_id)
         q_summary = ", ".join(f"{q['id']}: {q['label']}" for q in inq.questions)
         table.add_row(
             inq.job_id[:8],
@@ -1664,10 +1700,26 @@ def list_inquiries_command() -> None:
             q_summary[:60] + "..." if len(q_summary) > 60 else q_summary,
             inq.portal_url,
         )
+    for row in apply_waiting:
+        if row["job_id"] in seen_ids:
+            continue
+        try:
+            qs = json.loads(row.get("pending") or "[]")
+        except Exception:
+            qs = []
+        q_summary = ", ".join(f"Q{i}: {q.get('label', '')}" for i, q in enumerate(qs, 1))
+        tok = f" [JOB-{row['token']}]" if row.get("token") else ""
+        table.add_row(
+            f"{row['job_id'][:8]}{tok}",
+            row.get("company") or "",
+            row.get("role") or "",
+            q_summary[:60] + "..." if len(q_summary) > 60 else q_summary,
+            row.get("url") or "",
+        )
     console.print("\n")
     console.print(table)
-    console.print("\n[dim]To answer in terminal, run:[/dim] [bold white]python main.py answer <Job ID>[/bold white]")
-    console.print("[dim]Or simply reply directly to the question email sent to your Gmail inbox![/dim]\n")
+    console.print("\n[dim]To reply by email: reply to the '[Job Agent Action Required] ... [JOB-<token>]' email in Gmail with Q1: ..., Q2: ...[/dim]")
+    console.print("[dim]Then run:[/dim] [bold white]python main.py check-replies[/bold white]\n")
 
 
 @app.command("answer")

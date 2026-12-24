@@ -124,7 +124,25 @@ class EmailReplyListener:
 
         pending_list = self.inquiry_mgr.get_pending()
         if not pending_list:
-            logger.info("No applications currently waiting for candidate information.")
+            waiting_in_apply_state = 0
+            try:
+                import sqlite3
+                db_path = getattr(self.db, "db_path", None)
+                if db_path and os.path.exists(db_path):
+                    with sqlite3.connect(db_path) as conn:
+                        waiting_in_apply_state = conn.execute(
+                            "SELECT COUNT(*) FROM apply_state WHERE state='WAITING_ANSWER'"
+                        ).fetchone()[0]
+            except Exception:
+                waiting_in_apply_state = 0
+
+            if waiting_in_apply_state:
+                logger.info(
+                    "%d application(s) in apply_state awaiting candidate answers (checked via auto-apply IMAP listener).",
+                    waiting_in_apply_state,
+                )
+            else:
+                logger.info("No applications currently waiting for candidate information.")
             return []
 
         processed: List[Dict[str, Any]] = []

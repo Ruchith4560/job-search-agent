@@ -136,3 +136,58 @@ def test_inquiry_email_preview_dispatch(tmp_path: Path) -> None:
     assert "Full Stack Intern" in content
     assert "Expected monthly stipend?" in content
     assert "Q1" in content
+
+
+def test_email_listener_reports_apply_state_waiting(tmp_path: Path, monkeypatch, caplog) -> None:
+    import logging
+    import sqlite3
+    from agent.apply.inquiries import CustomAnswersStore, PendingInquiryManager
+    from agent.notify.email_listener import EmailReplyListener
+
+    db_file = tmp_path / "tracker.db"
+    with sqlite3.connect(db_file) as conn:
+        conn.execute(
+            "CREATE TABLE apply_state (job_id TEXT PRIMARY KEY, company TEXT, role TEXT, url TEXT, "
+            "resume TEXT, cover TEXT, state TEXT, attempts INTEGER, token TEXT, pending TEXT, last_error TEXT, updated_at TEXT)"
+        )
+        conn.execute(
+            "INSERT INTO apply_state VALUES ('j1', 'Canonical', 'Cloud Eng', 'https://example.com', "
+            "'r.pdf', NULL, 'WAITING_ANSWER', 1, 'abcd1234', '[]', NULL, '2026-12-24')"
+        )
+        conn.commit()
+
+    monkeypatch.setenv("GMAIL_USER", "user@example.com")
+    monkeypatch.setenv("GMAIL_APP_PASSWORD", "test-pass")
+    db = JobDatabase(db_path=db_file)
+    listener = EmailReplyListener(
+        config=EmailConfig(smtp_user="user@example.com"),
+        db=db,
+        inquiry_mgr=PendingInquiryManager(storage_path=str(tmp_path / "pending.json")),
+        answers_store=CustomAnswersStore(store_path=str(tmp_path / "answers.json")),
+    )
+    with caplog.at_level(logging.INFO):
+        res = listener.check_for_replies()
+    assert res == []
+    assert "apply_state awaiting candidate answers" in caplog.text
+
+
+def test_main_console_handles_emoji_under_cp1252() -> None:
+    import os
+    import subprocess
+    import sys
+
+    env = os.environ.copy()
+    env["PYTHONIOENCODING"] = "cp1252"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import main; from rich.table import Table; "
+            "t = Table(); t.add_column('Title'); t.add_row('\\U0001f680 Rocket Intern'); "
+            "main.console.print(t)",
+        ],
+        env=env,
+        capture_output=True,
+    )
+    assert proc.returncode == 0
+    assert b"Rocket Intern" in proc.stdout

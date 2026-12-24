@@ -33,8 +33,16 @@ import random
 import re
 import smtplib
 import sqlite3
+import sys
 import time
 import uuid
+
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
 from datetime import datetime
 from email.message import EmailMessage
 from pathlib import Path
